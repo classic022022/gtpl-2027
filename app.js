@@ -392,7 +392,7 @@ function answerCard(h, toks) {
   const e = h.e, alts = toks.flatMap(t => t.alts).filter(x => x.length > 2);
   if (e.type === 'سؤال') {
     const q = Object.values(KB.qs).find(x => x.q === e.title);
-    return `<div class="card">${L_EXP}<h3 style="margin:6px 0">${esc(q.q)}</h3><p><b>الجواب:</b> ${rich(q.ans)}</p>${q.src ? `<p class="small"><b>المصدر:</b> ${rich(q.src)}</p>` : ''}</div>`;
+    return `<div class="card">${L_EXP}<h3 style="margin:6px 0">${esc(q.q)}</h3><p><b>الجواب:</b> ${rich(String(q.ans).replace(/^[أ-ي]\)\s*/, ''))}</p>${q.src ? `<p class="small"><b>المصدر:</b> ${rich(q.src)}</p>` : ''}</div>`;
   }
   if (e.type === 'مادة') {
     const a = A(e.ref), bp = bestPara(a, alts), bi = a.text.indexOf(bp); let p = plain(bp); for (let j = bi + 1; j < a.text.length && /[:：]\s*$/.test(p) && p.length < 420; j++) p += ' ' + plain(a.text[j]);
