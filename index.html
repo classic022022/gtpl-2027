@@ -1,253 +1,64 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>مقارنة نظام المنافسات</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>منصة نظام المنافسات والمشتريات الحكومية ولائحته التنفيذية</title>
+<meta name="description" content="منصة تفاعلية لنظام المنافسات والمشتريات الحكومية (م/76) ولائحته التنفيذية (قرار وزير المالية 443): النصوص الرسمية مترابطة، دليل دورة الشراء، ماذا أفعل؟، خريطة العلاقات، ومسار تعلم واختبارات.">
+<meta name="theme-color" content="#0d5c3a">
+<script>
+// روابط صفحة المقارنة القديمة (#law-23 أو #reg-40) تنتقل إليها كما كانت
+(function(){var h=location.hash;if(/^#(law|reg)-(\d+|old-.*)$/.test(h)){location.replace('compare.html'+h)}})();
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@400;600&display=swap" rel="stylesheet">
-<style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1512);--ink:light-dark(#17201b,#e6ece8);--mute:light-dark(#5a655f,#9aa7a0);--line:light-dark(#dfe5e1,#26322c);--panel:light-dark(#f5f8f6,#151d19);--green:#0d5c3a;--gold:#b08d3c;--nw:light-dark(#1a7f4b,#5fd394);--nwb:light-dark(#e2f3e8,#173826);--md:light-dark(#9a5b00,#f2b55a);--mdb:light-dark(#fbeed3,#3a2c12);--sm:light-dark(#55606a,#a9b4bd);--smb:light-dark(#eceff2,#232b30);--dl:light-dark(#b42318,#ff8a7e);--dlb:light-dark(#fde4e1,#3f1c19);--ins:light-dark(#d4efdd,#1d4a31);--insk:light-dark(#0b4d29,#b8f0cd);--del:light-dark(#fbdcd8,#4a201c);--delk:light-dark(#8a1c12,#ffc2ba)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:150px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "IBM Plex Sans Arabic",Tahoma,sans-serif;overflow-x:clip}
-.band{padding-block:clamp(24px,3.5vw,48px);padding-inline:max(5vw,16px)}
-.wrap{max-width:1240px;margin-inline:auto}
-button,input{font:inherit}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style>
+<link rel="stylesheet" href="app.css?v=1">
 </head>
 <body>
-
-<style>
-.top{background:var(--green);color:#fff;border-bottom:4px solid var(--gold)}
-.top h1{font-size:clamp(30px,4.2vw,46px);line-height:1.15;margin:0 0 12px;font-weight:700;text-wrap:balance;letter-spacing:0}
-.top p{margin:0;max-width:64em;font-size:17px;color:#e7f1ec}
-.top .src{margin-top:10px;font-size:14px;color:#c9dfd3}
-</style>
-<header class="band top"><div class="wrap">
-  <h1>نظام المنافسات والمشتريات الحكومية ولائحته: ما الذي تغيّر؟</h1>
-  <p>من مواد النظام الجديد الـ101 جاءت 62 مادة معدّلة و4 مستحدثة و35 دون تغيير جوهري، ومن مواد اللائحة الجديدة الـ180 جاءت 94 معدّلة و26 مستحدثة و60 دون تغيير جوهري، وأُلغيت 5 مواد من اللائحة السابقة دون مقابل. لكل مادة نصها السابق والجديد كاملين، والكلمات التي تغيّرت ملوّنة.</p>
-  <p class="src">المقارنة بين النظام ولائحته المنشورين في جريدة أم القرى، والنظام واللائحة السابقين وفق النسخة المرفقة (النسخة 04، أبريل 2024م).</p>
+<a class="sr" href="#main">تخطي إلى المحتوى</a>
+<header class="hdr"><div class="wrap">
+  <a class="brand" href="#/"><i>⚖</i><span>نظام المنافسات ولائحته<small>منصة تفاعلية – م/76 والقرار 443</small></span></a>
+  <nav class="nav" aria-label="التنقل الرئيسي">
+    <a href="#/what" data-nav="what">ماذا أفعل؟</a>
+    <a href="#/cycle" data-nav="cycle">دورة الشراء</a>
+    <a href="#/map" data-nav="map">الخريطة</a>
+    <a href="#/learn" data-nav="learn">تعلّم</a>
+    <a href="#/browse" data-nav="browse">المواد</a>
+    <a href="#/me" data-nav="me">سجلّي</a>
+  </nav>
+  <form class="hsearch" role="search" id="hsearch"><input id="hq" type="search" placeholder="ابحث في النظام واللائحة…" aria-label="بحث"></form>
+  <button class="hbtn" id="menuBtn" aria-label="القائمة">☰</button>
 </div></header>
-
-<style>
-.map{background:var(--panel);border-bottom:1px solid var(--line)}
-.maps{display:grid;grid-template-columns:minmax(0,101fr) minmax(0,185fr);gap:28px}
-.map h2{font-size:18px;margin:0 0 10px;font-weight:700}
-.map h2 span{font-weight:400;color:var(--mute);font-size:15px}
-.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(22px,1fr));gap:3px}
-.tile{aspect-ratio:1;border:0;border-radius:3px;padding:0;cursor:pointer;font-size:10px;line-height:1;color:transparent;display:grid;place-items:center}
-.tile:hover,.tile:focus-visible{outline:2px solid var(--ink);outline-offset:1px;color:var(--ink)}
-.t-n{background:var(--nw)}.t-m{background:var(--md)}.t-s{background:color-mix(in srgb,var(--sm) 45%,var(--bg))}.t-d{background:var(--dl)}
-.legend{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:16px;font-size:15px;color:var(--mute)}
-.legend i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-inline-end:6px;vertical-align:-1px}
-.hint{font-size:14px;color:var(--mute);margin:6px 0 0}
-@media(max-width:760px){.maps{grid-template-columns:minmax(0,1fr)}}
-</style>
-<section class="band map" aria-label="خريطة المواد"><div class="wrap">
-  <div class="maps">
-    <div><h2>النظام <span>· 101 مادة + 3 فقرات ملغاة</span></h2><div class="tiles" id="tl-law"></div></div>
-    <div><h2>اللائحة التنفيذية <span>· 180 مادة + 5 مواد ملغاة</span></h2><div class="tiles" id="tl-reg"></div></div>
-  </div>
-  <div class="legend">
-    <span><i class="t-m"></i>معدّلة</span><span><i class="t-n"></i>مستحدثة</span><span><i class="t-s"></i>دون تغيير جوهري</span><span><i class="t-d"></i>ملغاة</span>
-  </div>
-  <p class="hint">كل مربع مادة بترتيبها في الإصدار الجديد؛ اضغط عليه للانتقال إلى نصها.</p>
-</div></section>
-
-<style>
-.keys h2{font-size:26px;margin:0 0 6px;line-height:1.2}
-.keys>.wrap>p{margin:0 0 18px;color:var(--mute)}
-.klist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px;margin:0;padding:0;list-style:none}
-.klist li{padding:12px 0;border-top:1px solid var(--line)}
-.klist b{display:block;font-size:16px}
-.klist p{margin:2px 0 4px;font-size:15.5px}
-.refs{font-size:14px;color:var(--mute)}
-.refs a{color:var(--green);text-decoration:none;border-bottom:1px solid color-mix(in srgb,var(--green) 40%,transparent);margin-inline-end:4px}
-:root[data-theme=dark] .refs a{color:#7fd3a6}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .refs a{color:#7fd3a6}}
-@media(max-width:760px){.klist{grid-template-columns:minmax(0,1fr)}}
-</style>
-<section class="band keys"><div class="wrap">
-  <h2>أبرز التغييرات</h2>
-  <p>ستة عشر محوراً تغيّر فيها الحكم أو المدد أو النسب بين الإصدارين.</p>
-  <ul class="klist"><li><b>التكلفة التقديرية ونسبة الاحتياط</b><p>التفاوض يُبنى على (التكلفة التقديرية + نسبة احتياط 10%) بدلاً من الأسعار السائدة، ولرئيس الجهة الترسية رغم التجاوز عند خطأ جسيم في التقدير مع تقرير للديوان العام للمحاسبة.</p><div class="refs">النظام: <a href="#law-23">23</a> <a href="#law-45">45</a> &nbsp; اللائحة: <a href="#reg-32">32</a></div></li>
-<li><b>لجنة واحدة للفتح والفحص</b><p>دمج لجنتي فتح العروض وفحصها وإلغاء لجنة التأهيل المستقلة؛ من 3 إلى 7 أعضاء؛ ومكافأة 1,000 ريال للاجتماع بحد 30,000 ريال سنوياً.</p><div class="refs">النظام: <a href="#law-43">43</a> &nbsp; اللائحة: <a href="#reg-12">12</a> <a href="#reg-13">13</a> <a href="#reg-14">14</a> <a href="#reg-71">71</a></div></li>
-<li><b>الشراء المباشر</b><p>رفع الحد من 100 ألف إلى مليون ريال، وست حالات جديدة (البحث والابتكار، المهن الحرة، الرخص والبرامج، المجلات العلمية، المعارض، التدريب).</p><div class="refs">النظام: <a href="#law-32">32</a> &nbsp; اللائحة: <a href="#reg-49">49–54</a> <a href="#reg-56">56</a></div></li>
-<li><b>المنافسة المحدودة</b><p>إلغاء حالة 500 ألف ريال، وإضافة ممارسي المهن الحرة (حتى 5 ملايين)، وخفض مدة الإعلان من 20 إلى 10 أيام.</p><div class="refs">النظام: <a href="#law-30">30</a> &nbsp; اللائحة: <a href="#reg-40">40</a> <a href="#reg-44">44</a></div></li>
-<li><b>مدد تلقي العروض</b><p>10/20 يوماً للتوريد و20/30 يوماً للأعمال والخدمات بحد 50 مليوناً، بدلاً من 15/30/60 يوماً بحدي 5 و100 مليون.</p><div class="refs">اللائحة: <a href="#reg-38">38</a></div></li>
-<li><b>التأهيل</b><p>التأهيل واجب في جميع الأعمال عدا ما لا يتجاوز مليون ريال وحالات محددة؛ وبيانات التأهيل اللاحق تقدم مع العرض.</p><div class="refs">النظام: <a href="#law-19">19</a> &nbsp; اللائحة: <a href="#reg-66">66</a> <a href="#reg-67">67</a> <a href="#reg-69">69</a></div></li>
-<li><b>فترة التوقف</b><p>من 3 إلى 10 أيام عمل بدلاً من 5 إلى 10، مع حالات إعفاء (الشراء المباشر، المسابقة، العرض الوحيد).</p><div class="refs">النظام: <a href="#law-50">50</a> &nbsp; اللائحة: <a href="#reg-99">99</a></div></li>
-<li><b>الضمانات</b><p>الإعفاء من الضمان النهائي حتى 300 ألف (بدلاً من 100 ألف)، وغرامات بديلة على المعفين، وسريان الابتدائي 120 يوم عمل، والضمانات عبر خدمة البوابة.</p><div class="refs">النظام: <a href="#law-42">42</a> <a href="#law-56">56</a> <a href="#law-59">59</a> <a href="#law-76">76</a> &nbsp; اللائحة: <a href="#reg-83">83</a> <a href="#reg-116">116</a> <a href="#reg-124">124</a></div></li>
-<li><b>الصلاحيات ومراجعة العقود</b><p>التفويض حتى 50 مليون ريال، ومراجعة الوزارة للعقود خلال 4 أيام عمل بدلاً من 15، وعرض جميع العقود عليها.</p><div class="refs">النظام: <a href="#law-51">51</a> <a href="#law-57">57</a> &nbsp; اللائحة: <a href="#reg-106">106</a></div></li>
-<li><b>الغرامات وأوامر التغيير</b><p>سقف غرامة التأخير والتقصير 15% بدلاً من 20%؛ وأوامر التغيير: بنود جديدة حتى 10% وزيادة القائمة حتى 20%.</p><div class="refs">النظام: <a href="#law-67">67</a> <a href="#law-70">70</a> <a href="#law-71">71</a> &nbsp; اللائحة: <a href="#reg-139">139</a> <a href="#reg-146">146</a></div></li>
-<li><b>تعديل الأسعار</b><p>شمول تغير أسعار المواد والخدمات والبنود بشرط ارتفاع التكلفة أكثر من 3%، وآلية متدرجة لمصادر إعادة التسعير، وحذف سقف 20%.</p><div class="refs">النظام: <a href="#law-66">66</a> &nbsp; اللائحة: <a href="#reg-136">136</a></div></li>
-<li><b>صرف المستحقات</b><p>اعتماد المطالبة وأمر الدفع خلال 25 يوم عمل، وصرف الوزارة خلال 22 يوم عمل بدلاً من 45 يوماً.</p><div class="refs">النظام: <a href="#law-65">65</a> &nbsp; اللائحة: <a href="#reg-132">132</a></div></li>
-<li><b>الاتفاقيات الإطارية</b><p>لم تعد أسلوب تعاقد مستقلاً؛ أحكام جديدة للمنافسة المغلقة والضمان والإيقاف والتفاوض؛ المدد سنتان للمغلقة و4 للمفتوحة (6 و7 للعسكرية).</p><div class="refs">النظام: <a href="#law-58">58</a> &nbsp; اللائحة: <a href="#reg-109">109–118</a></div></li>
-<li><b>إبرام العقد</b><p>مهل محددة للإبرام، وحق الفائز في الانسحاب إذا تأخرت الجهة 35 يوم عمل، وتسليم الموقع خلال 60 يوم عمل من التوقيع.</p><div class="refs">النظام: <a href="#law-52">52</a> <a href="#law-56">56</a> &nbsp; اللائحة: <a href="#reg-101">101</a></div></li>
-<li><b>التظلمات ولجان النظر</b><p>الحد الأدنى للأعضاء 3 بدلاً من 5، ومقابل التظلم 0.5% من العرض أو 15 ألف ريال لتظلم التأهيل، وإنشاء أمانة عامة للجان.</p><div class="refs">النظام: <a href="#law-84">84</a> <a href="#law-85">85</a> <a href="#law-87">87</a> <a href="#law-88">88</a> &nbsp; اللائحة: <a href="#reg-176">176</a></div></li>
-<li><b>المشاريع الإنشائية والتخطيط</b><p>عرض كل مشروع إنشائي لأصل جديد على الجهة المختصة بالشراء الموحد، والالتزام بالدليل الوطني لإدارة المشاريع ومنصة المشروعات والبوابات المرحلية، ونشر الخطة خلال الشهر الأول.</p><div class="refs">النظام: <a href="#law-12">12</a> &nbsp; اللائحة: <a href="#reg-4">4</a> <a href="#reg-23">23</a> <a href="#reg-24">24</a></div></li></ul>
-</div></section>
-
-<style>
-.bar{background:var(--bg);border-block:1px solid var(--line);z-index:5;padding-inline:max(5vw,16px)}
-@media(min-width:900px){.bar{position:sticky;top:0}}
-.bar .wrap{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;padding-block:12px}
-.tabs{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
-.tabs button{border:0;background:transparent;color:var(--ink);padding:9px 16px;min-height:44px;cursor:pointer;font-weight:600}
-.tabs button[aria-pressed=true]{background:var(--green);color:#fff}
-.chips{display:flex;flex-wrap:wrap;gap:6px}
-.chip{border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;padding:6px 12px;min-height:44px;cursor:pointer;font-size:15px}
-.chip[aria-pressed=true]{border-color:var(--ink);background:var(--panel);font-weight:600}
-.chip em{font-style:normal;color:var(--mute);margin-inline-start:4px}
-.search{flex:1 1 220px;display:flex;min-width:0}
-.search input{width:100%;font-size:16px;padding:9px 12px;min-height:44px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
-.search input:focus,.tabs button:focus-visible,.chip:focus-visible,.tog input:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
-.togs{display:flex;flex-wrap:wrap;gap:0 14px;font-size:15px;color:var(--mute)}
-.tog{display:flex;align-items:center;gap:6px;cursor:pointer;min-height:44px;white-space:nowrap}
-.tog input{width:18px;height:18px;accent-color:var(--green)}
-.count{font-size:14px;color:var(--mute);width:100%}
-</style>
-<nav class="bar" aria-label="أدوات العرض"><div class="wrap">
-  <div class="tabs" role="group" aria-label="الإصدار">
-    <button id="tab-law" aria-pressed="true">النظام</button>
-    <button id="tab-reg" aria-pressed="false">اللائحة</button>
-  </div>
-  <div class="chips" id="chips" role="group" aria-label="الحالة"></div>
-  <label class="search"><input id="q" type="search" placeholder="ابحث برقم المادة أو كلمة في النص أو الملاحظات" aria-label="بحث"></label>
-  <div class="togs">
-    <label class="tog"><input type="checkbox" id="show-text" checked>النصان كاملان</label>
-    <label class="tog"><input type="checkbox" id="show-diff" checked>تلوين الفروق</label>
-  </div>
-  <div class="count" id="count" aria-live="polite">جارٍ تحميل النصوص…</div>
-</div></nav>
-
-<style>
-.list{display:grid;gap:22px}
-.card{border:1px solid var(--line);border-radius:10px;background:var(--bg);overflow:hidden}
-.card>header{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:6px 18px;align-items:start;padding:16px 20px;background:var(--panel);border-bottom:1px solid var(--line)}
-.num{min-width:4.2em;text-align:center}
-.num b{display:block;font-size:34px;line-height:1;font-weight:700;color:var(--green)}
-:root[data-theme=dark] .num b{color:#7fd3a6}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .num b{color:#7fd3a6}}
-.num span{display:block;font-size:13px;color:var(--mute);margin-top:6px;line-height:1.35}
-.card h3{margin:0;font-size:19px;line-height:1.4}
-.loc{margin:2px 0 0;font-size:14px;color:var(--mute)}
-.was{margin:6px 0 0;font-size:15px}
-.side{display:flex;flex-direction:column;align-items:flex-end;gap:8px}
-.pill{border-radius:999px;padding:3px 12px;font-size:14px;font-weight:600;white-space:nowrap}
-.p-n{background:var(--nwb);color:var(--nw)}.p-m{background:var(--mdb);color:var(--md)}.p-s{background:var(--smb);color:var(--sm)}.p-d{background:var(--dlb);color:var(--dl)}
-.sim{font-size:13px;color:var(--mute);white-space:nowrap;text-align:end}
-.sim s{display:block;width:96px;height:6px;border-radius:3px;background:var(--line);margin-top:4px;text-decoration:none;overflow:hidden}
-.sim s i{display:block;height:100%;background:var(--green)}
-.notes{margin:0;padding:14px 20px 14px 20px;border-bottom:1px solid var(--line)}
-.notes h4,.col h4{margin:0 0 6px;font-size:14px;font-weight:600;color:var(--mute)}
-.notes ul{margin:0;padding-inline-start:1.2em}
-.notes li{margin:2px 0;font-size:15.5px}
-.texts{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
-.col{padding:14px 20px 18px}
-.col+.col{border-inline-start:1px solid var(--line)}
-.col h4{display:flex;justify-content:space-between;align-items:center;gap:8px}
-.col h4 button{border:1px solid var(--line);background:transparent;color:var(--mute);border-radius:6px;font-size:13px;padding:2px 10px;min-height:32px;cursor:pointer}
-.legal{font-family:"Noto Naskh Arabic","Traditional Arabic",serif;font-size:17px;line-height:1.95}
-.legal p{margin:0 0 6px}
-.legal .sub{font-family:"IBM Plex Sans Arabic",sans-serif;font-size:14px;font-weight:600;color:var(--mute);margin:12px 0 4px}
-.empty{color:var(--mute);font-size:15px;font-style:normal}
-.diff .old mark{background:var(--del);color:var(--delk);text-decoration:line-through;text-decoration-thickness:1px;border-radius:2px;padding:0 1px}
-.diff .new mark{background:var(--ins);color:var(--insk);border-radius:2px;padding:0 1px}
-mark{background:none;color:inherit}
-.hide-text .texts{display:none}
-@media(max-width:760px){.texts{grid-template-columns:minmax(0,1fr)}.col+.col{border-inline-start:0;border-top:1px solid var(--line)}.card>header{grid-template-columns:auto minmax(0,1fr)}.side{grid-column:1/-1;flex-direction:row;align-items:center;justify-content:flex-start}.num b{font-size:28px}}
-.foot{border-top:1px solid var(--line);color:var(--mute);font-size:15px}
-.foot p{margin:0 0 8px;max-width:70em}
-</style>
-<main class="band"><div class="wrap">
-  <div class="list diff" id="list"></div>
-</div></main>
-
-<footer class="band foot"><div class="wrap">
-  <p>المقابلة بين المواد بحسب الموضوع لا بالرقم، لأن ترقيم النظام واللائحة تغيّر؛ وعند ضم أكثر من مادة سابقة في مادة جديدة تُعرض المواد السابقة كلها. نسبة تطابق النص تقيس الكلمات المشتركة بين النصين بعد توحيد الهمزات والتاء المربوطة.</p>
-  <p>النصوص مستخرجة آلياً من ملفات PDF، وقد تبقى فيها أخطاء طفيفة في الاستخراج، خاصة في الملف السابق. هذه المقارنة أداة مساعدة وليست رأياً قانونياً، والمرجع هو النص الرسمي المنشور.</p>
+<div class="menu" id="menu" role="dialog" aria-label="القائمة">
+  <div class="row" style="justify-content:space-between"><b>القائمة</b><button class="ib" data-close-menu aria-label="إغلاق">✕</button></div>
+  <form id="msearch" style="margin:12px 0"><input id="mq" type="search" class="note-ed" style="min-height:0" placeholder="ابحث في النظام واللائحة…"></form>
+  <a href="#/">الرئيسية</a><a href="#/what">ماذا أفعل؟</a><a href="#/cycle">دليل دورة الشراء</a><a href="#/risks">المخاطر وقوائم التحقق</a><a href="#/map">خريطة العلاقات</a><a href="#/learn">تعلّم واختبر نفسك</a><a href="#/browse">تصفح المواد</a><a href="#/me">سجلّي</a><a href="compare.html">المقارنة مع النظام السابق</a><a href="#/sources">المصادر والتحقق</a>
+</div>
+<main id="main" class="wrap" tabindex="-1"><div class="loading">جارٍ تحميل النصوص…</div></main>
+<footer class="foot"><div class="wrap">
+  النصوص النظامية منقولة من نظام المنافسات والمشتريات الحكومية (المرسوم الملكي م/76) ولائحته التنفيذية (قرار وزير المالية 443، أم القرى 4/12/2026م)، ويعمل بهما من 2 يناير 2027م. الشرح والإرشاد التطبيقي غير ملزمين، والمرجع عند الاختلاف هو النص الرسمي. <a href="#/sources">المصادر والتحقق</a> · <a href="compare.html">المقارنة مع النظام السابق</a>
 </div></footer>
-
-<script>
-{
-const STATUS={"law": [[1, "معدّلة", "التعريفات", "1"], [2, "معدّلة", "أهداف النظام", "2"], [3, "معدّلة", "التعامل مع المرخص لهم / المرخص لهم خارج المملكة", "3"], [4, "دون تغيير جوهري", "تكافؤ الفرص والمساواة", "4"], [5, "دون تغيير جوهري", "إتاحة المعلومات للمتنافسين", "5"], [6, "دون تغيير جوهري", "مبادئ المنافسة العامة", "6"], [7, "دون تغيير جوهري", "قبول العروض والتعاقد طبقاً للنظام", "7"], [8, "معدّلة", "الطرح في حدود الاحتياج وبأسعار عادلة", "8"], [9, "دون تغيير جوهري", "أولوية المنشآت الصغيرة والمتوسطة والمحتوى المحلي", "9"], [10, "دون تغيير جوهري", "نطاق تطبيق النظام", "10"], [11, "معدّلة", "الأعمال والمشتريات خارج المملكة", "11"], [12, "معدّلة", "التخطيط المسبق", "12"], [13, "معدّلة", "اختصاصات الوزارة", "13"], [14, "معدّلة", "اختصاصات الجهة المختصة بالشراء الموحد", "14"], [15, "معدّلة", "الاتفاقيات الإطارية الموحدة والعرض على الجهة المختصة بالشراء الموحد", "15"], [16, "دون تغيير جوهري", "طرح الإجراءات عبر البوابة", "16"], [17, "معدّلة", "متطلبات البوابة", "17"], [18, "دون تغيير جوهري", "شروط التعامل", "18"], [19, "معدّلة", "التأهيل المسبق واللاحق", "19"], [20, "دون تغيير جوهري", "معايير التأهيل", "20"], [21, "معدّلة", "وثائق المنافسة", "21"], [22, "معدّلة", "الشروط والمواصفات", "22"], [23, "معدّلة", "التكلفة التقديرية", "23"], [24, "معدّلة", "معايير تقييم العروض", "24"], [25, "دون تغيير جوهري", "المعايير غير السعرية", "25"], [26, "مستحدثة", "استفسارات المتنافسين", "—"], [27, "معدّلة", "تجزئة المنافسة", "26"], [28, "دون تغيير جوهري", "الأصل الطرح في منافسة عامة", "28"], [29, "معدّلة", "الإعلان عن المنافسة العامة", "29"], [30, "معدّلة", "المنافسة المحدودة", "30"], [31, "دون تغيير جوهري", "المنافسة على مرحلتين", "31"], [32, "معدّلة", "الشراء المباشر", "32"], [33, "معدّلة", "المزايدة العكسية", "34"], [34, "معدّلة", "توطين الصناعة ونقل المعرفة", "35"], [35, "دون تغيير جوهري", "المسابقة", "36"], [36, "معدّلة", "تقديم العروض", "37"], [37, "دون تغيير جوهري", "العروض بالتضامن", "27"], [38, "دون تغيير جوهري", "إرفاق العينات", "38"], [39, "معدّلة", "مدة سريان العروض وتمديدها", "39"], [40, "معدّلة", "تحديد الأسعار وعدم تعديلها", "40"], [41, "دون تغيير جوهري", "الضمان الابتدائي", "41"], [42, "معدّلة", "حالات الإعفاء من الضمان الابتدائي", "42"], [43, "معدّلة", "لجنة فتح العروض وفحصها", "43 + 44 + 45"], [44, "دون تغيير جوهري", "فحص العروض الفنية والمالية", "46"], [45, "معدّلة", "التفاوض", "47 + 50"], [46, "معدّلة", "استبعاد العرض لتدني أسعاره", "48"], [47, "دون تغيير جوهري", "إعلان نتائج المنافسة", "49"], [48, "معدّلة", "إلغاء المنافسة", "51"], [49, "معدّلة", "رد قيمة الوثائق والضمانات عند الإلغاء", "52"], [50, "معدّلة", "فترة التوقف", "53"], [51, "معدّلة", "الصلاحيات", "54"], [52, "معدّلة", "صياغة العقود ونشوء الالتزام", "55"], [53, "دون تغيير جوهري", "مدة عقود الخدمات ومستوى الأداء", "56"], [54, "دون تغيير جوهري", "أنواع العقود", "57"], [55, "دون تغيير جوهري", "نقل المعرفة والتدريب", "58"], [56, "معدّلة", "إبرام العقد وتسليم الموقع", "59"], [57, "معدّلة", "عرض العقود على الوزارة", "60"], [58, "معدّلة", "الاتفاقية الإطارية", "33"], [59, "معدّلة", "الضمان النهائي", "61"], [60, "دون تغيير جوهري", "تخفيض الضمان النهائي في عقود الخدمات", "62"], [61, "دون تغيير جوهري", "أشكال الضمانات", "63"], [62, "معدّلة", "عملة الدفع", "64"], [63, "دون تغيير جوهري", "شمول القيمة للرسوم والضرائب", "65"], [64, "معدّلة", "الدفعة المقدمة", "66"], [65, "دون تغيير جوهري", "صرف المستحقات", "67"], [66, "دون تغيير جوهري", "تعديل الأسعار", "68"], [67, "معدّلة", "أوامر التغيير", "69"], [68, "معدّلة", "التنازل عن العقد", "70"], [69, "دون تغيير جوهري", "التعاقد من الباطن", "71"], [70, "معدّلة", "غرامة التأخير", "72"], [71, "معدّلة", "غرامة التقصير في عقود الخدمات", "73"], [72, "دون تغيير جوهري", "تمديد العقد والإعفاء من الغرامة", "74"], [73, "دون تغيير جوهري", "السحب الجزئي والتنفيذ على الحساب", "75"], [74, "معدّلة", "إنهاء العقد", "76"], [75, "معدّلة", "الإنهاء للمصلحة العامة وبالاتفاق", "77"], [76, "معدّلة", "آثار الإنهاء (الضمان النهائي والمنع)", "78"], [77, "دون تغيير جوهري", "تقييم أداء المتعاقد", "79"], [78, "دون تغيير جوهري", "التنازل عن المنقولات وبيعها بالمزايدة", "80"], [79, "معدّلة", "بيع المنقولات دون 200 ألف", "81"], [80, "معدّلة", "ضمانات المزايدة", "82"], [81, "معدّلة", "عدم التقدم للمزايدة", "83"], [82, "دون تغيير جوهري", "إجراءات المزايدة", "84"], [83, "دون تغيير جوهري", "الاستئجار والاستبدال", "85"], [84, "معدّلة", "لجنة النظر في التظلمات", "86"], [85, "معدّلة", "التظلم أمام الجهة الحكومية واللجنة", "87 (ف1-4)"], [86, "دون تغيير جوهري", "استكمال إجراءات التعاقد بعد التظلم", "87 (ف5)"], [87, "معدّلة", "لجنة النظر في المخالفات", "88"], [88, "مستحدثة", "الأمانة العامة للجان", "—"], [89, "معدّلة", "التعاقد بين الجهات الحكومية", "89"], [90, "معدّلة", "منع الوساطة", "90"], [91, "مستحدثة", "تأخر الجهة في سداد المستحقات", "—"], [92, "مستحدثة", "شمول القيم المالية للرسوم والضرائب", "—"], [93, "معدّلة", "النماذج المعتمدة", "91"], [94, "معدّلة", "التزامات الجهة والتحكيم", "92"], [95, "معدّلة", "الشركات المنفذة نيابة عن الجهات", "93"], [96, "معدّلة", "المساءلة عن المخالفات", "94"], [97, "معدّلة", "الاستثناء من أحكام النظام", "95"], [98, "معدّلة", "اللوائح المكملة", "96"], [99, "معدّلة", "إصدار اللائحة التنفيذية", "97"], [100, "معدّلة", "الإلغاء والإحلال", "98"], [101, "دون تغيير جوهري", "النفاذ", "99"], [null, "فقرة ملغاة", "مقابل خدمات البوابة", "17 (ف4)"], [null, "فقرة ملغاة", "المنافسة المحدودة حتى 500 ألف ريال", "30 (ف2)"], [null, "فقرة ملغاة", "غرامة المنشآت الصغيرة والمتوسطة", "61 (ف2)"]], "reg": [[1, "مستحدثة", "التعريفات", "—"], [2, "معدّلة", "المساواة والشفافية", "1"], [3, "معدّلة", "مهام الجهة المختصة بالشراء الموحد", "6"], [4, "معدّلة", "العرض على الجهة المختصة بالشراء الموحد", "7"], [5, "مستحدثة", "تنفيذ الأعمال الواردة في قوائم الشراء الموحد", "—"], [6, "معدّلة", "قواعد الأعمال العسكرية والأمنية", "156"], [7, "معدّلة", "محتوى البوابة وإجراءاتها والأعطال التقنية", "8"], [8, "دون تغيير جوهري", "متطلبات البوابة", "9"], [9, "دون تغيير جوهري", "قائمة الممنوعين من التعامل", "10"], [10, "معدّلة", "الرد على استفسارات استخدام البوابة", "11"], [11, "دون تغيير جوهري", "قواعد وإجراءات استخدام البوابة", "12"], [12, "معدّلة", "لجنة فتح عروض الشراء المباشر وفحصها", "47"], [13, "معدّلة", "لجنة فتح العروض وفحصها (التشكيل)", "74 + 71 + 20"], [14, "مستحدثة", "مكافآت أعضاء اللجان", "—"], [15, "معدّلة", "الوثائق المطلوبة للتعامل", "13"], [16, "معدّلة", "الممنوعون من التعامل", "14"], [17, "مستحدثة", "التعاقد بين الجهات الحكومية", "—"], [18, "معدّلة", "التعاقد مع المرخص لهم خارج المملكة لتنفيذ أعمال داخلها", "4"], [19, "معدّلة", "أحكام الأعمال المنفذة خارج المملكة", "5"], [20, "مستحدثة", "نموذج كراسة الشروط للأعمال خارج المملكة", "—"], [21, "معدّلة", "نموذج العقد للأعمال خارج المملكة", "94 (ثانياً)"], [22, "مستحدثة", "الشركات المنفذة نيابة عن الجهات الحكومية", "—"], [23, "معدّلة", "أسس تأمين الأعمال والمشاريع الإنشائية", "2"], [24, "معدّلة", "نشر خطة الأعمال والمشتريات", "3"], [25, "معدّلة", "محتوى وثائق المنافسة", "21"], [26, "دون تغيير جوهري", "النسخ الورقية لوثائق المنافسة", "22"], [27, "دون تغيير جوهري", "تكاليف وثائق المنافسة", "23"], [28, "معدّلة", "ضوابط الشروط والمواصفات", "24"], [29, "معدّلة", "الالتزامات التعاقدية والمالية", "25"], [30, "دون تغيير جوهري", "تحديث معلومات المشاريع والمواصفات", "26"], [31, "معدّلة", "شروط تجزئة المنافسة", "30"], [32, "معدّلة", "التكلفة التقديرية", "27"], [33, "دون تغيير جوهري", "ضوابط معايير التقييم", "28"], [34, "دون تغيير جوهري", "مراعاة معايير التقييم", "29"], [35, "معدّلة", "أساليب التعاقد", "32"], [36, "معدّلة", "بيانات الإعلان أو الدعوة", "33 (ف4)"], [37, "معدّلة", "إجراءات الإعلان عن المنافسة العامة", "33"], [38, "معدّلة", "المدة الدنيا لتلقي العروض", "34"], [39, "دون تغيير جوهري", "طرح عقود الخدمات المستمرة قبل سنة", "35"], [40, "معدّلة", "المنافسة المحدودة لمحدودية الموردين", "36"], [41, "معدّلة", "المنافسة المحدودة في الحالات العاجلة", "38"], [42, "دون تغيير جوهري", "المنافسة المحدودة مع الجمعيات والكيانات غير الربحية", "39"], [43, "معدّلة", "الخدمات الاستشارية", "40"], [44, "مستحدثة", "المنافسة المحدودة مع ممارسي المهن الحرة", "—"], [45, "معدّلة", "أحكام عامة للمنافسة المحدودة", "41"], [46, "معدّلة", "المنافسة على مرحلتين", "42 + 43"], [47, "معدّلة", "الشراء المباشر من مصدر وحيد", "44"], [48, "دون تغيير جوهري", "الشراء المباشر من جمعية أو كيان غير ربحي وحيد", "45"], [49, "مستحدثة", "الشراء المباشر للبحث والتطوير والابتكار", "—"], [50, "مستحدثة", "شراء الرخص والبرامج والاشتراكات الإلكترونية", "—"], [51, "مستحدثة", "شراء المجلات والتقارير وقواعد البيانات العلمية", "—"], [52, "مستحدثة", "حجز المساحات في المعارض والمؤتمرات", "—"], [53, "مستحدثة", "تدريب الموظفين", "—"], [54, "مستحدثة", "الشراء المباشر من ممارس مهنة حرة وحيد", "—"], [55, "دون تغيير جوهري", "الحالات الطارئة", "46"], [56, "معدّلة", "إتاحة الفرصة في الشراء المباشر", "48"], [57, "معدّلة", "شروط المزايدة العكسية", "54"], [58, "معدّلة", "الإعلان عن المزايدة العكسية", "55"], [59, "دون تغيير جوهري", "معايير الترسية في المزايدة العكسية", "56 (ف1-2)"], [60, "معدّلة", "اللجنة المختصة بالمزايدة العكسية", "57 + 54 (ف9)"], [61, "معدّلة", "شكل المزايدة العكسية (إلكترونية أو حضورية)", "56 (ف3)"], [62, "دون تغيير جوهري", "غرض المسابقة", "59"], [63, "دون تغيير جوهري", "ضوابط المسابقة", "59"], [64, "دون تغيير جوهري", "فحص عروض المسابقة", "59 (ف2)"], [65, "مستحدثة", "استفسارات المتنافسين", "9 (ف5)"], [66, "معدّلة", "وجوب التأهيل", "15"], [67, "معدّلة", "التأهيل اللاحق", "16"], [68, "دون تغيير جوهري", "معايير التأهيل", "17"], [69, "معدّلة", "الإعلان عن التأهيل المسبق", "18"], [70, "دون تغيير جوهري", "إجراءات التأهيل المسبق", "19"], [71, "معدّلة", "الجهة المختصة بإجراءات التأهيل", "20"], [72, "مستحدثة", "لغة العروض", "—"], [73, "معدّلة", "تقديم العرض في ملفين", "60"], [74, "معدّلة", "تقديم العروض إلكترونياً وبدائله", "61 + 65"], [75, "دون تغيير جوهري", "التحري والزيارات الميدانية", "62"], [76, "دون تغيير جوهري", "العرض البديل", "63"], [77, "دون تغيير جوهري", "استبعاد العرض المخالف", "64"], [78, "معدّلة", "التضامن", "31"], [79, "دون تغيير جوهري", "إعلان أسماء المتقدمين", "66"], [80, "معدّلة", "تمديد سريان العروض", "67"], [81, "دون تغيير جوهري", "سحب العرض", "68"], [82, "معدّلة", "كتابة أسعار العروض", "69"], [83, "معدّلة", "الضمان الابتدائي (أحكامه)", "70"], [84, "معدّلة", "إجراءات فتح العروض", "72"], [85, "معدّلة", "تمديد تلقي العروض وتأجيل فتحها", "73"], [86, "دون تغيير جوهري", "الالتزام بمعايير التقييم", "75"], [87, "دون تغيير جوهري", "طلب الإيضاحات", "76"], [88, "معدّلة", "استكمال الوثائق الناقصة", "77"], [89, "معدّلة", "فتح العروض المالية وملف التكلفة", "78"], [90, "معدّلة", "البنود غير المسعرة والاختلافات", "79"], [91, "دون تغيير جوهري", "تساوي العروض", "80"], [92, "دون تغيير جوهري", "تصحيح العروض", "81"], [93, "معدّلة", "اعتدال الأسعار وإعادة التسعير", "82"], [94, "دون تغيير جوهري", "العرض المتدني 25%", "84"], [95, "مستحدثة", "مدة التفاوض", "—"], [96, "معدّلة", "إشعار الترسية ونشر النتائج", "85"], [97, "مستحدثة", "المطالبات المالية المتأخرة", "—"], [98, "دون تغيير جوهري", "إعادة تكاليف وثائق المنافسة", "86"], [99, "معدّلة", "فترة التوقف", "87"], [100, "دون تغيير جوهري", "رفع نسبة الضمان النهائي", "100"], [101, "معدّلة", "إبرام العقد", "88"], [102, "معدّلة", "تحرير العقد إلكترونياً", "89"], [103, "معدّلة", "المراسلات والتبليغات", "90"], [104, "دون تغيير جوهري", "استبعاد الإجازة الصيفية", "91"], [105, "معدّلة", "عقود الخدمات المعتمدة على الأداء", "92"], [106, "معدّلة", "العرض على الوزارة للمراجعة المالية", "93"], [107, "دون تغيير جوهري", "أنواع العقود", "94 (أولاً)"], [108, "معدّلة", "أنماط التعاقد", "95"], [109, "معدّلة", "حالات الاتفاقية الإطارية", "49"], [110, "معدّلة", "ما يوضح في وثائق الاتفاقية الإطارية", "50"], [111, "معدّلة", "محتوى الاتفاقية الإطارية", "51"], [112, "معدّلة", "مدة تلقي العروض والانضمام للاتفاقية", "52"], [113, "معدّلة", "أوامر الشراء والمنافسة المغلقة ومدد الاتفاقيات", "53"], [114, "مستحدثة", "تجزئة الأعمال في الاتفاقية الإطارية", "—"], [115, "مستحدثة", "نشوء الالتزام في الاتفاقية الإطارية", "—"], [116, "مستحدثة", "الضمان النهائي لأوامر الشراء", "—"], [117, "مستحدثة", "إيقاف التعامل مع طرف الاتفاقية", "—"], [118, "مستحدثة", "التفاوض في الاتفاقيات متعددة الأطراف", "—"], [119, "معدّلة", "الاستئجار", "150"], [120, "معدّلة", "جاهزية الموقع وتسليمه", "96"], [121, "معدّلة", "التأخر في استلام الموقع", "97"], [122, "دون تغيير جوهري", "مسؤولية المتعاقد عن التصاميم", "98"], [123, "دون تغيير جوهري", "الضمان العشري وضمان المورد", "99"], [124, "معدّلة", "أحكام الضمانات البنكية", "105"], [125, "دون تغيير جوهري", "تطبيق أحكام الضمانات", "106"], [126, "معدّلة", "ضمان الدفعة المقدمة", "102"], [127, "معدّلة", "مدة الضمان النهائي وتمديده", "103"], [128, "دون تغيير جوهري", "تمديد الضمان لأعمال الصيانة", "101"], [129, "دون تغيير جوهري", "مصادرة الضمانات", "104"], [130, "دون تغيير جوهري", "التأمين النقدي", "107"], [131, "معدّلة", "الدفعة المقدمة", "108"], [132, "معدّلة", "صرف المستحقات", "109"], [133, "دون تغيير جوهري", "الاعتمادات المستندية", "110"], [134, "دون تغيير جوهري", "التنازل عن المستحقات", "112"], [135, "مستحدثة", "الدفع بعملة أخرى", "—"], [136, "معدّلة", "تعديل أسعار العقد", "113"], [137, "معدّلة", "زيادة الالتزامات وتخفيضها", "114"], [138, "دون تغيير جوهري", "الأعمال غير المشمولة بالعقد", "115"], [139, "معدّلة", "زيادة التزامات عقود الخدمات المستمرة", "116"], [140, "معدّلة", "التنازل عن العقد", "117"], [141, "مستحدثة", "تنازل الجهة عن عقودها لجهة حكومية أخرى", "—"], [142, "معدّلة", "التعاقد من الباطن", "118"], [143, "دون تغيير جوهري", "غرامة التأخير في الاتفاقيات الإطارية", "119"], [144, "دون تغيير جوهري", "تقدير الغرامات", "120"], [145, "دون تغيير جوهري", "حسم البنود غير المنفذة", "121"], [146, "معدّلة", "الغرامة على الجزء المتأخر", "122"], [147, "دون تغيير جوهري", "الغرامة في العقود المختلطة", "123"], [148, "دون تغيير جوهري", "تمديد العقد", "124"], [149, "معدّلة", "إيقاف الأعمال", "125"], [150, "معدّلة", "إجراءات تمديد العقد", "126"], [151, "دون تغيير جوهري", "استلام أعمال الإنشاءات", "127"], [152, "دون تغيير جوهري", "سنة الضمان والاستلام النهائي", "128"], [153, "معدّلة", "استلام عقود الخدمات المستمرة", "129"], [154, "دون تغيير جوهري", "استلام التوريدات", "130"], [155, "معدّلة", "السحب الجزئي", "136"], [156, "دون تغيير جوهري", "استيفاء قيمة الأعمال المسحوبة", "137"], [157, "دون تغيير جوهري", "تنفيذ الأعمال المسحوبة", "138"], [158, "معدّلة", "التنفيذ على حساب المتعاقد", "139"], [159, "معدّلة", "إنهاء العقد", "131"], [160, "معدّلة", "الإنهاء للمصلحة العامة", "132"], [161, "مستحدثة", "مهلة تصحيح الأوضاع", "—"], [162, "معدّلة", "الإنهاء بالاتفاق", "133"], [163, "دون تغيير جوهري", "التزامات المتعاقد عند الإنهاء", "134"], [164, "معدّلة", "التزامات الجهة بعد الإنهاء", "135"], [165, "معدّلة", "تقييم أداء المتعاقد", "140"], [166, "دون تغيير جوهري", "لجنة تقدير المنقولات", "141"], [167, "معدّلة", "الإعلان عن المزايدة والتكلفة التقديرية", "142"], [168, "دون تغيير جوهري", "لجنة البيع", "143"], [169, "دون تغيير جوهري", "انخفاض أسعار المزايدة", "144"], [170, "معدّلة", "بيع ما يتلف سريعاً", "145"], [171, "دون تغيير جوهري", "البت في ترسية المزايدة", "146"], [172, "معدّلة", "ضمانات المزايدة وسداد القيمة", "147"], [173, "دون تغيير جوهري", "نقل المنقولات المباعة", "148"], [174, "دون تغيير جوهري", "الاستبدال", "151"], [175, "دون تغيير جوهري", "طرح الاستئجار والاستبدال", "152"], [176, "معدّلة", "ضمان التظلم", "153"], [177, "معدّلة", "التحكيم", "154"], [178, "معدّلة", "مجلس حل النزاع", "155"], [179, "مستحدثة", "الاجتماع والتصويت عن بُعد", "—"], [180, "دون تغيير جوهري", "النشر والنفاذ", "157"], [null, "ملغاة", "المنافسة المحدودة حتى 500 ألف ريال", "37"], [null, "ملغاة", "ضوابط تعاقد الهيئة على توطين الصناعة", "58"], [null, "ملغاة", "ضوابط التفاوض", "83"], [null, "ملغاة", "المستخلص الختامي (10% و5%)", "111"], [null, "ملغاة", "الاستعانة بالوسطاء في المزايدة", "149"]]};
-const ST={'مستحدثة':'n','معدّلة':'m','دون تغيير جوهري':'s','ملغاة':'d','فقرة ملغاة':'d'};
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const norm=s=>String(s).replace(/[ً-ْـ]/g,'').replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).toLowerCase();
-const rid=r=>r.n?`${r.k}-${r.n}`:`${r.k}-old-${r.oref.replace(/\D+/g,'-').replace(/^-|-$/g,'')}`;
-let rows=[],state={k:'law',st:'all',q:''};
-try{const s=JSON.parse(localStorage.getItem('cmp-state')||'{}');if(s.k)state.k=s.k;if(s.st)state.st=s.st;}catch(e){}
-const $=id=>document.getElementById(id);
-const save=()=>{try{localStorage.setItem('cmp-state',JSON.stringify({k:state.k,st:state.st}))}catch(e){}};
-
-function drawTiles(){
-  for(const k of ['law','reg']){
-    $('tl-'+k).innerHTML=STATUS[k].map(([n,st,subj,oref])=>{
-      const id=n?`${k}-${n}`:`${k}-old-${String(oref).replace(/\D+/g,'-').replace(/^-|-$/g,'')}`;
-      const lab=n?`المادة ${n}: ${subj}`:`ملغاة (المادة ${oref} سابقاً): ${subj}`;
-      return `<button class="tile t-${ST[st]}" data-go="${esc(id)}" data-k="${k}" title="${esc(lab)}" aria-label="${esc(lab)}">${n||'×'}</button>`;
-    }).join('');
-  }
-}
-function paraHTML(p){return '<p>'+p.map(([t,f])=>f?`<mark>${esc(t)}</mark>`:esc(t)).join(' ')+'</p>'}
-function card(r){
-  const s=ST[r.st];
-  const oldTitle=r.old.length?r.old.map(b=>'المادة '+b.n+(b.part?' '+b.part:'')).join(' + '):'';
-  const was=r.oref==='—'?'لا مقابل لها في الإصدار السابق':`تقابل ${esc(oldTitle)} من ${r.k==='law'?'النظام':'اللائحة'} السابق${r.k==='law'?'':'ة'}`;
-  const oldHTML=r.old.length?r.old.map(b=>(r.old.length>1?`<div class="sub">المادة ${b.n} سابقاً${b.part?' '+esc(b.part):''}</div>`:'')+b.paras.map(paraHTML).join('')).join(''):'<p class="empty">لا يوجد نص سابق مقابل؛ المادة مستحدثة.</p>';
-  const newHTML=r.new.length?r.new.map(paraHTML).join(''):'<p class="empty">لا يوجد نص جديد مقابل؛ الحكم أُلغي.</p>';
-  const sim=r.sim==null?'':`<div class="sim">تطابق النص ${r.sim}%<s><i style="width:${r.sim}%"></i></s></div>`;
-  const loc=[r.bab,r.fasl].filter(Boolean).map(esc).join(' / ');
-  return `<article class="card" id="${esc(rid(r))}">
-<header><div class="num"><b>${r.n||'—'}</b><span>${r.n?esc(r.title):'حكم سابق ملغى'}</span></div>
-<div><h3>${esc(r.subj)}</h3>${loc?`<p class="loc">${loc}</p>`:''}<p class="was">${was}</p></div>
-<div class="side"><span class="pill p-${s}">${esc(r.st)}</span>${sim}</div></header>
-<div class="notes"><h4>أبرز الفروقات</h4><ul>${r.notes.map(x=>`<li>${esc(x.replace(/^-\s*/,''))}</li>`).join('')}</ul></div>
-<div class="texts"><section class="col old"><h4><span>النص السابق${oldTitle?' · '+esc(oldTitle):''}</span>${r.old.length?'<button data-copy="old">نسخ</button>':''}</h4><div class="legal">${oldHTML}</div></section>
-<section class="col new"><h4><span>النص الجديد${r.n?' · '+esc(r.title):''}</span>${r.new.length?'<button data-copy="new">نسخ</button>':''}</h4><div class="legal">${newHTML}</div></section></div>
-</article>`;
-}
-function render(){
-  $('tab-law').setAttribute('aria-pressed',state.k==='law');$('tab-reg').setAttribute('aria-pressed',state.k==='reg');
-  const inTab=rows.filter(r=>r.k===state.k);
-  const cnt={all:inTab.length,n:0,m:0,s:0,d:0};inTab.forEach(r=>cnt[ST[r.st]]++);
-  const names=[['all','الكل'],['m','معدّلة'],['n','مستحدثة'],['s','دون تغيير جوهري'],['d','ملغاة']];
-  $('chips').innerHTML=names.filter(([c])=>c==='all'||cnt[c]).map(([c,l])=>`<button class="chip" data-st="${c}" aria-pressed="${state.st===c}">${l}<em>${cnt[c]}</em></button>`).join('');
-  const q=norm(state.q.trim());
-  const shown=inTab.filter(r=>(state.st==='all'||ST[r.st]===state.st)&&(!q||r._s.includes(q)||String(r.n)===q));
-  $('list').innerHTML=shown.length?shown.map(card).join(''):'<p class="empty">لا توجد مواد تطابق البحث أو التصفية.</p>';
-  $('count').textContent=`يعرض ${shown.length} من ${inTab.length} في ${state.k==='law'?'النظام':'اللائحة'}`;
-  save();
-}
-function go(id,k){
-  if(!rows.length)return;
-  state.k=k;state.st='all';state.q='';$('q').value='';render();
-  const el=document.getElementById(id);if(el){el.scrollIntoView({block:'start'});try{history.replaceState(null,'','#'+id)}catch(e){}}
-}
-drawTiles();
-document.addEventListener('click',e=>{
-  const t=e.target.closest('[data-go]');if(t){go(t.dataset.go,t.dataset.k);e.preventDefault();return}
-  const a=e.target.closest('a[href^="#"]');if(a&&rows.length){const id=a.getAttribute('href').slice(1);go(id,id.split('-')[0]);e.preventDefault();return}
-  const c=e.target.closest('[data-st]');if(c){state.st=c.dataset.st;render();return}
-  const cp=e.target.closest('[data-copy]');
-  if(cp){const txt=cp.closest('.col').querySelector('.legal').innerText;navigator.clipboard?.writeText(txt).then(()=>{cp.textContent='نُسخ';setTimeout(()=>cp.textContent='نسخ',1500)}).catch(()=>{cp.textContent='تعذر النسخ'});}
-});
-$('tab-law').addEventListener('click',()=>{state.k='law';state.st='all';render()});
-$('tab-reg').addEventListener('click',()=>{state.k='reg';state.st='all';render()});
-let tm;$('q').addEventListener('input',e=>{clearTimeout(tm);tm=setTimeout(()=>{state.q=e.target.value;render()},180)});
-$('show-text').addEventListener('change',e=>$('list').classList.toggle('hide-text',!e.target.checked));
-$('show-diff').addEventListener('change',e=>$('list').classList.toggle('diff',e.target.checked));
-fetch('data.json').then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(d=>{
-  rows=d;rows.forEach(r=>{r._s=norm([r.subj,r.title,r.oref,r.notes.join(' '),r.new.map(p=>p.map(x=>x[0]).join(' ')).join(' '),r.old.map(b=>b.paras.map(p=>p.map(x=>x[0]).join(' ')).join(' ')).join(' ')].join(' '))});
-  const h=location.hash.slice(1);
-  if(/^(law|reg)-/.test(h)){go(h,h.split('-')[0])}else render();
-}).catch(()=>{$('count').textContent='تعذر تحميل النصوص؛ أعد تحميل الصفحة.'});
-}
-</script>
+<nav class="bnav" aria-label="تنقل سريع">
+  <a href="#/" data-nav="home"><b>⌂</b>الرئيسية</a>
+  <a href="#/what" data-nav="what"><b>؟</b>ماذا أفعل</a>
+  <a href="#/cycle" data-nav="cycle"><b>↻</b>الدورة</a>
+  <a href="#/learn" data-nav="learn"><b>✎</b>تعلّم</a>
+  <a href="#/me" data-nav="me"><b>★</b>سجلّي</a>
+</nav>
+<div class="scrim" id="scrim"></div>
+<aside class="panel" id="panel" aria-label="نص المادة" aria-hidden="true">
+  <div class="ph">
+    <div class="top">
+      <button class="ib" id="pBack" aria-label="رجوع" hidden>→</button>
+      <div style="flex:1"><h2 id="pTitle"></h2><div class="sub" id="pSub"></div></div>
+      <button class="ib" id="pClose" aria-label="إغلاق">✕</button>
+    </div>
+    <div class="tabs" role="tablist" id="pTabs"></div>
+  </div>
+  <div class="pb" id="pBody"></div>
+</aside>
+<div class="toast" id="toast" role="status"></div>
+<script src="app.js?v=1"></script>
 </body>
 </html>
