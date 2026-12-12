@@ -199,3 +199,6 @@ mark{background:var(--hl);color:inherit;border-radius:3px}
 .menu.on{display:block}
 .menu a{display:block;padding:12px 6px;border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink);font-size:17px}
 @media print{.hdr,.bnav,.panel,.scrim,.foot,.noprint{display:none!important}body{background:#fff}}
+
+.ans-t a.ref{white-space:normal;overflow-wrap:anywhere}
+main .card,main .tile{min-width:0;overflow-wrap:anywhere}

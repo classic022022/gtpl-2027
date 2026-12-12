@@ -301,10 +301,10 @@ const KW = {
   w1: ['تعديل نطاق', 'تعديل المواصفات', 'تعديل الكميات', 'تعديل الكراسه', 'تعديل وثائق', 'ملحق', 'بعد الطرح', 'بعد الاعلان', 'تغيير المواصفات', 'تعديل الشروط'],
   w2: ['عرض وحيد', 'عرض واحد', 'متقدم واحد', 'متنافس واحد', 'عرضا واحدا', 'لم يتقدم الا', 'لم يتقدم سوي'],
   w3: ['شراء مباشر', 'الشراء المباشر', 'حاله طارئه', 'طوارئ', 'عاجل', 'دون منافسه', 'بدون منافسه'],
-  w4: ['لم يستوف', 'غير مستوف', 'عدم استيفاء', 'نقص مستند', 'نقص المستندات', 'استبعاد', 'مستند ناقص', 'سجل تجاري', 'شهاده الزكاه', 'ضمان ابتدائي ناقص'],
+  w4: ['لم يستوف', 'لم يرفق', 'لم يقدم', 'ضمان ابتدائي', 'الضمان الابتدائي', 'نقص الضمان', 'غير مستوف', 'عدم استيفاء', 'نقص مستند', 'نقص المستندات', 'استبعاد', 'مستند ناقص', 'سجل تجاري', 'شهاده الزكاه', 'ضمان ابتدائي ناقص'],
   w5: ['تعارض مصالح', 'تعارض', 'قرابه', 'قريب', 'مصلحه شخصيه', 'صله'],
   w6: ['تعديل العقد', 'امر تغيير', 'اوامر تغيير', 'زياده كميات', 'زياده الكميات', 'تخفيض', 'اعمال اضافيه', 'اضافه بنود', 'زياده نطاق'],
-  w7: ['تمديد', 'تمديد العقد', 'مد المده', 'تمديد المده', 'مهله اضافيه', 'اطاله مده'],
+  w7: ['تمديد', 'امدد', 'يمدد', 'نمدد', 'امد العقد', 'تمديد العقد', 'مد المده', 'تمديد المده', 'مهله اضافيه', 'اطاله مده'],
   w8: ['تاخر', 'تاخير', 'متاخر', 'متعثر', 'تعثر', 'بطء التنفيذ', 'لم يلتزم بالمده'],
   w9: ['غرامه تاخير', 'غرامات التاخير', 'تطبيق الغرامه', 'غرامه', 'غرامات', 'جزاء', 'جزاءات', 'حسم'],
   w10: ['انهاء العقد', 'انهاء', 'فسخ', 'سحب العمل', 'سحب المشروع', 'الغاء العقد'],
@@ -330,6 +330,78 @@ function matchCases(q) {
   }).filter(x => x.s > 0).sort((a, b) => b.s - a.s);
   return out;
 }
+
+/* ---------- «ماذا أفعل؟»: البحث عن الجواب في النصوص والشروح ---------- */
+const STOP2 = new Set('كم ابغي ابغا ابي ودي اريد نبي نبغي ايش وش شو هو هي هم يا لو مثلا عشان علشان لي لنا جدا كذا الحين حاليا وهل فهل بس فقط شي شيء يعني اللي الي'.split(' '));
+const SYN = {
+  امدد: ['تمديد', 'تمدد'], امد: ['تمديد'], يمدد: ['تمديد'], نمدد: ['تمديد'], 
+  اطرح: ['طرح'], نطرح: ['طرح'], اطرحها: ['طرح'], احسب: ['حساب', 'احتساب', 'تحسب'], نحسب: ['حساب', 'احتساب'],
+  منخفض: ['متدني', 'تدني', 'منخفض'], رخيص: ['متدني', 'تدني'], مرتفع: ['مرتفع', 'ارتفاع', 'تجاوز'], غالي: ['مرتفع', 'تجاوز'],
+  ارفق: ['ارفاق', 'يرفق', 'مرفق'], يرفق: ['ارفاق', 'يرفق'], اوقف: ['ايقاف', 'وقف'], الغي: ['الغاء'], نلغي: ['الغاء'],
+  اشتري: ['شراء'], نشتري: ['شراء'], مقاول: ['متعاقد', 'مقاول'], مورد: ['متعاقد', 'مورد'], شركه: ['متعاقد', 'متنافس', 'شركه'],
+  تاخر: ['تاخر', 'تاخير'], تاخير: ['تاخر', 'تاخير'], متاخر: ['تاخر', 'تاخير'], اعترض: ['تظلم', 'اعتراض'], اعتراض: ['تظلم', 'اعتراض'],
+  عقد: ['عقد'], ترسيه: ['ترسيه'], ارسي: ['ترسيه'], نرسي: ['ترسيه'], اقل: ['اقل', 'ادني'], اعلي: ['اعلي', 'حد'],
+  تجديد: ['تجديد', 'تمديد'], زياده: ['زياده'], انقص: ['تخفيض', 'نقص'], ضمان: ['ضمان'], متقدم: ['متقدم', 'متنافس'], المتقدم: ['متقدم', 'متنافس']
+};
+function stem(t) {
+  let s = t;
+  for (const p of ['وال', 'بال', 'فال', 'كال', 'لل', 'ال']) if (s.startsWith(p) && s.length - p.length >= 3) { s = s.slice(p.length); break; }
+  for (const x of ['ات', 'ون', 'ين', 'ها', 'هم', 'ه', 'ي']) if (s.endsWith(x) && s.length - x.length >= 3) { s = s.slice(0, -x.length); break; }
+  return s;
+}
+function ansToks(q) {
+  return norm(q).split(' ').filter(t => t && !STOP.has(t) && !STOP2.has(t) && (t.length > 1 || /\d/.test(t)))
+    .map(t => { const st = stem(t); const alts = new Set([st, ...(SYN[t] || []), ...(SYN[st] || [])].map(x => x.length >= 3 ? stem(x) : x)); return { t, alts: [...alts] }; });
+}
+const hasTok = (txt, a) => a.length < 3 ? (' ' + txt + ' ').includes(' ' + a + ' ') : txt.includes(a);
+function findAnswers(q) {
+  if (!IDX) buildIndex();
+  const toks = ansToks(q); if (!toks.length) return { hits: [], toks };
+  const N = IDX.length;
+  const w = toks.map(tk => { const df = IDX.filter(e => tk.alts.some(a => hasTok(e.nb, a) || hasTok(e.nt, a))).length; return df ? Math.log(1 + N / df) : 0; });
+  const total = w.reduce((s, x) => s + x, 0); if (!total) return { hits: [], toks };
+  const hits = [];
+  for (const e of IDX) {
+    let m = 0, s = 0;
+    toks.forEach((tk, i) => {
+      const inT = tk.alts.some(a => hasTok(e.nt, a)), inB = tk.alts.some(a => hasTok(e.nb, a));
+      if (inT || inB) { m += w[i]; s += w[i] * (inT ? 3 : 1); }
+    });
+    const cov = m / total;
+    if (cov < (toks.length === 1 ? 1 : .6)) continue;
+    const bonus = { 'سؤال': 1.2, 'مادة': .8, 'شرح مادة': .6, 'ماذا أفعل؟': 1 }[e.type] || 0;
+    hits.push({ e, sc: cov * 10 + s + bonus });
+  }
+  hits.sort((a, b) => b.sc - a.sc);
+  const out = [], per = {}, cap = { 'مادة': 3, 'سؤال': 2, 'شرح مادة': 2, 'ماذا أفعل؟': 0 };
+  const seen = new Set();
+  for (const h of hits) {
+    const t = h.e.type, key = h.e.ref ? h.e.ref : t + h.e.title;
+    if ((per[t] || 0) >= (cap[t] ?? 1) || seen.has(key)) continue;
+    per[t] = (per[t] || 0) + 1; seen.add(key); out.push(h);
+    if (out.length >= 6) break;
+  }
+  return { hits: out, toks };
+}
+function bestPara(a, alts) {
+  let best = a.text[0], bs = -1;
+  for (const p of a.text) { const n = norm(p); const s = alts.filter(x => hasTok(n, x)).length; if (s > bs) { bs = s; best = p; } }
+  return best;
+}
+function answerCard(h, toks) {
+  const e = h.e, alts = toks.flatMap(t => t.alts).filter(x => x.length > 2);
+  if (e.type === 'سؤال') {
+    const q = Object.values(KB.qs).find(x => x.q === e.title);
+    return `<div class="card">${L_EXP}<h3 style="margin:6px 0">${esc(q.q)}</h3><p><b>الجواب:</b> ${rich(q.ans)}</p>${q.src ? `<p class="small"><b>المصدر:</b> ${rich(q.src)}</p>` : ''}</div>`;
+  }
+  if (e.type === 'مادة') {
+    const a = A(e.ref), bp = bestPara(a, alts), bi = a.text.indexOf(bp); let p = plain(bp); for (let j = bi + 1; j < a.text.length && /[:：]\s*$/.test(p) && p.length < 420; j++) p += ' ' + plain(a.text[j]);
+    return `<div class="card">${L_OFF}<h3 class="ans-t" style="margin:6px 0">${refA(e.ref, '', full(e.ref) + ' – ' + a.subj)}</h3><p>${snippet(p, alts, 420)}</p><p class="small muted">اضغط اسم المادة لقراءة نصها كاملاً وارتباطاتها.</p></div>`;
+  }
+  const lbl = e.type === 'شرح مادة' || e.type === 'درس' || e.type === 'حالة عملية' ? L_EXP : L_GD;
+  return `<a class="tile" style="margin:8px 0" href="${e.href}"><p class="small muted" style="margin:0">${esc(e.type)}</p><h3>${esc(e.title)}</h3><p>${snippet(e.body, alts, 260)}</p></a>`.replace('<p class="small muted"', lbl + '<p class="small muted"');
+}
+
 const artSet = list => new Set((list || []).map(r => r.id || r));
 function overlap(a, b) { let n = 0; for (const x of a) if (b.has(x)) n++; return n; }
 function caseArts(w) { return artSet([...(w.law || []), ...(w.reg || [])]); }
@@ -593,12 +665,24 @@ function pWhat(q) {
   let h = crumbs([['ماذا أفعل؟']]) + `<h1>ماذا أفعل؟</h1><p class="lead">صف حالتك بكلماتك، أو اختر المرحلة أو الموضوع. ستحصل على الإجراء مسنداً إلى المواد، ولن تعرض عليك المنصة حكماً لحالة لا يغطيها الدليل.</p>`;
   h += `<form class="card" id="whatForm"><label for="wd"><b>صف الحالة</b></label><textarea id="wd" class="note-ed" placeholder="مثال: المقاول تأخر في التنفيذ ويطلب تمديد مدة العقد">${esc(d)}</textarea><div class="row" style="margin-top:8px"><button class="btn p">ابحث عن الإجراء</button></div></form>`;
   if (d) {
-    const m = matchCases(d);
+    const m = matchCases(d), strong = m.filter(x => x.s >= 3), A2 = findAnswers(d);
     h += `<h2>النتيجة</h2>`;
-    if (!m.length || m[0].s < 3) {
-      h += `<div class="box warn"><h4>لم أجد حالة مطابقة بوضوح</h4><p>الدليل لا يغطي هذا الوصف بدقة، لذلك لن أعطيك حكماً. ${m.length ? 'هذه أقرب الحالات، تحقق من انطباقها:' : ''} ويمكنك <a href="#/search?q=${encodeURIComponent(d)}">البحث في نصوص النظام واللائحة</a>، أو عرض المسألة على الإدارة القانونية.</p></div>`;
+    if (strong.length) {
+      const w = strong[0].w;
+      h += `<div class="card" style="border-inline-start:4px solid var(--green)">${w.src === 'draft' ? L_DR : L_GD}<h3 style="margin:6px 0">${esc(w.title)}</h3><p><b>الحكم باختصار:</b> ${rich(w.ruling)}</p>${(w.law || []).length || (w.reg || []).length ? `<p class="small"><b>المواد:</b> ${refChips([...(w.law || []), ...(w.reg || [])])}</p>` : ''}<div class="row"><a class="btn p" href="#/what/${w.id}">الإجراء خطوة بخطوة</a></div></div>`;
+      if (strong.length > 1) h += `<p class="small muted">حالات قريبة: ${strong.slice(1, 4).map(x => `<a href="#/what/${x.w.id}">${esc(x.w.title)}</a>`).join(' · ')}</p>`;
     }
-    h += m.slice(0, 4).map((x, i) => `<a class="tile" style="margin:8px 0" href="#/what/${x.w.id}"><h3>${i === 0 && x.s >= 3 ? 'الأقرب: ' : ''}${esc(x.w.title)}</h3><p>${esc(plain(x.w.desc))}</p></a>`).join('');
+    if (A2.hits.length) {
+      h += `<h3>${strong.length ? 'ومن النصوص والشروح' : 'ما وجدته في النظام واللائحة والشروح'}</h3>`;
+      if (!strong.length) h += `<p class="small muted">لا توجد في الدليل حالة إجرائية تطابق سؤالك، فهذه أقرب النصوص والإجابات له. اقرأ النص الرسمي قبل الاعتماد عليه.</p>`;
+      h += A2.hits.map(x => answerCard(x, A2.toks)).join('');
+      h += `<p class="small"><a href="#/search?q=${encodeURIComponent(d)}">كل نتائج البحث عن سؤالك</a></p>`;
+    }
+    if (!strong.length && !A2.hits.length) {
+      const near = m.filter(x => x.s >= 1.5).slice(0, 3);
+      h += `<div class="box warn"><h4>لم أجد جواباً لهذا الوصف</h4><p>لم أجد حالة أو نصاً يطابق كلماتك، ولن أعطيك حكماً من عندي. جرّب كلمات أخرى مثل اسم الإجراء (تمديد، غرامة، شراء مباشر، ضمان)${near.length ? '، أو انظر هذه الحالات القريبة' : ''}، أو <a href="#/search?q=${encodeURIComponent(d)}">ابحث في نصوص النظام واللائحة</a>.</p></div>`;
+      h += near.map(x => `<a class="tile" style="margin:8px 0" href="#/what/${x.w.id}"><h3>${esc(x.w.title)}</h3><p>${esc(plain(x.w.desc))}</p></a>`).join('');
+    }
   }
   h += `<h2>أو اختر</h2><div class="row"><select id="wst" class="btn" aria-label="المرحلة"><option value="">المرحلة…</option>${KB.cycle.map(c => `<option value="${c.n}"${String(c.n) === st ? ' selected' : ''}>${c.n}. ${esc(c.name)}</option>`).join('')}</select>
   <select id="wtp" class="btn" aria-label="الموضوع"><option value="">الموضوع…</option>${KB.map.map(m => `<option value="${m.id}"${m.id === tp ? ' selected' : ''}>${esc(m.topic)}</option>`).join('')}</select></div>`;
