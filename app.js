@@ -943,4 +943,10 @@ function load() {
     .then(d => { KB = d; route(); })
     .catch(err => { console.error(err); MAIN().innerHTML = `<div class="err" style="margin-top:30px"><b>تعذر تحميل نصوص المنصة.</b> تحقق من الاتصال ثم أعد المحاولة.<div style="margin-top:10px"><button class="btn" id="retry">إعادة المحاولة</button> <a class="btn" href="compare.html">صفحة المقارنة</a></div></div>`; $('#retry').onclick = load; });
 }
+(() => {
+  const b = document.getElementById('totop'); if (!b) return;
+  const f = () => b.classList.toggle('show', window.scrollY > 500);
+  window.addEventListener('scroll', f, { passive: true }); window.addEventListener('hashchange', () => setTimeout(f, 50)); f();
+  b.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'instant' }));
+})();
 boot();

@@ -41,10 +41,11 @@ button,input{font:inherit}
 .maps{display:grid;grid-template-columns:minmax(0,101fr) minmax(0,185fr);gap:28px}
 .map h2{font-size:18px;margin:0 0 10px;font-weight:700}
 .map h2 span{font-weight:400;color:var(--mute);font-size:15px}
-.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(22px,1fr));gap:3px}
-.tile{aspect-ratio:1;border:0;border-radius:3px;padding:0;cursor:pointer;font-size:10px;line-height:1;color:transparent;display:grid;place-items:center}
-.tile:hover,.tile:focus-visible{outline:2px solid var(--ink);outline-offset:1px;color:var(--ink)}
-.t-n{background:var(--nw)}.t-m{background:var(--md)}.t-s{background:color-mix(in srgb,var(--sm) 45%,var(--bg))}.t-d{background:var(--dl)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(27px,1fr));gap:3px}
+.tile{aspect-ratio:1;border:0;border-radius:4px;padding:0;cursor:pointer;font:700 11.5px/1 "IBM Plex Sans Arabic",Tahoma,sans-serif;font-variant-numeric:tabular-nums;letter-spacing:-.2px;display:grid;place-items:center}
+.tile:hover,.tile:focus-visible{outline:2px solid var(--ink);outline-offset:1px}
+.t-n{background:var(--nw);color:light-dark(#ffffff,#06281a)}.t-m{background:var(--md);color:light-dark(#ffffff,#2e1c00)}.t-s{background:color-mix(in srgb,var(--sm) 45%,var(--bg));color:light-dark(#17201b,#ffffff)}.t-d{background:var(--dl);color:light-dark(#ffffff,#3d0a05)}
+.legend i.t-n,.legend i.t-m,.legend i.t-s,.legend i.t-d{color:transparent}
 .legend{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:16px;font-size:15px;color:var(--mute)}
 .legend i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-inline-end:6px;vertical-align:-1px}
 .hint{font-size:14px;color:var(--mute);margin:6px 0 0}
@@ -251,6 +252,16 @@ fetch('data.json').then(r=>{if(!r.ok)throw new Error(r.status);return r.json()})
   if(/^(law|reg)-/.test(h)){go(h,h.split('-')[0])}else render();
 }).catch(()=>{$('count').textContent='تعذر تحميل النصوص؛ أعد تحميل الصفحة.'});
 }
+</script>
+<style>
+.totop{position:fixed;bottom:calc(18px + env(safe-area-inset-bottom));left:16px;z-index:35;width:48px;height:48px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:var(--green);color:#fff;font-size:22px;line-height:1;cursor:pointer;box-shadow:0 3px 12px rgba(0,0,0,.3);display:grid;place-items:center;opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .2s,transform .2s,visibility .2s}
+.totop.show{opacity:1;visibility:visible;transform:none}
+.totop:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+@media print{.totop{display:none}}
+</style>
+<button type="button" class="totop" id="totop" aria-label="الرجوع إلى الأعلى" title="الرجوع إلى الأعلى">↑</button>
+<script>
+(()=>{const b=document.getElementById('totop');const f=()=>b.classList.toggle('show',scrollY>500);addEventListener('scroll',f,{passive:true});f();b.addEventListener('click',()=>{scrollTo({top:0,behavior:'instant'});try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}});})();
 </script>
 </body>
 </html>

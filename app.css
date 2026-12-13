@@ -202,3 +202,10 @@ mark{background:var(--hl);color:inherit;border-radius:3px}
 
 .ans-t a.ref{white-space:normal;overflow-wrap:anywhere}
 main .card,main .tile{min-width:0;overflow-wrap:anywhere}
+
+.totop{position:fixed;bottom:calc(18px + env(safe-area-inset-bottom));left:16px;z-index:35;width:48px;height:48px;border-radius:50%;border:0;background:var(--green);color:#fff;font-size:22px;line-height:1;cursor:pointer;box-shadow:0 3px 12px rgba(0,0,0,.3);display:grid;place-items:center;opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .2s,transform .2s,visibility .2s}
+.totop.show{opacity:1;visibility:visible;transform:none}
+.totop:focus-visible{outline:3px solid var(--gold,#b08d3c);outline-offset:2px}
+@media print{.totop{display:none!important}}
+@media (max-width:900px){.totop{bottom:calc(74px + env(safe-area-inset-bottom))}}
+.totop{border:1px solid rgba(255,255,255,.3)}
