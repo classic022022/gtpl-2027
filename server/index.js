@@ -23,7 +23,7 @@ const mem = [];
 async function sb(pathq, opt = {}) {
   const r = await fetch(SB_URL + pathq, {
     ...opt,
-    headers: { apikey: SB_KEY, Authorization: 'Bearer ' + SB_KEY, 'Content-Type': 'application/json', ...(opt.headers || {}) }
+    headers: { apikey: SB_KEY, ...(SB_KEY.startsWith('eyJ') ? { Authorization: 'Bearer ' + SB_KEY } : {}), 'Content-Type': 'application/json', ...(opt.headers || {}) }
   });
   if (!r.ok) throw new Error('supabase ' + r.status + ' ' + (await r.text()).slice(0, 200));
   const t = await r.text();
