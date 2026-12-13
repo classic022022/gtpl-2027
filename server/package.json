@@ -1,0 +1,10 @@
+{
+  "name": "gtpl-2027-admin",
+  "version": "1.0.0",
+  "private": true,
+  "description": "سجل الاستخدام ولوحة الإدارة لمنصة نظام المنافسات",
+  "main": "index.js",
+  "scripts": { "start": "node index.js" },
+  "engines": { "node": ">=20" },
+  "dependencies": { "express": "^4.21.2" }
+}

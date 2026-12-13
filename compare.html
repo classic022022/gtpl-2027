@@ -2,6 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
+<meta name="gtpl-api" content="">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>مقارنة نظام المنافسات</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -30,7 +31,7 @@ button,input{font:inherit}
 <header class="band top"><div class="wrap">
   <h1>نظام المنافسات والمشتريات الحكومية ولائحته: ما الذي تغيّر؟</h1>
   <p>من مواد النظام الجديد الـ101 جاءت 62 مادة معدّلة و4 مستحدثة و35 دون تغيير جوهري، ومن مواد اللائحة الجديدة الـ180 جاءت 94 معدّلة و26 مستحدثة و60 دون تغيير جوهري، وأُلغيت 5 مواد من اللائحة السابقة دون مقابل. لكل مادة نصها السابق والجديد كاملين، والكلمات التي تغيّرت ملوّنة.</p>
-  <p class="src">المقارنة بين النظام ولائحته المنشورين في جريدة أم القرى، والنظام واللائحة السابقين وفق النسخة المرفقة (النسخة 04، أبريل 2024م).</p>
+  <p class="src">المقارنة بين النظام ولائحته المنشورين في جريدة أم القرى، والنظام ولائحته الحاليين وفق النسخة المحدثة الصادرة عن هيئة كفاءة الإنفاق والمشروعات الحكومية (الإصدار 05، يونيو 2026).</p>
 </div></header>
 <div style="background:var(--panel);border-bottom:1px solid var(--line)"><div class="wrap" style="padding-top:10px;padding-bottom:10px;font-size:15px">
 هذه صفحة المقارنة بين النظامين. <a href="index.html#/" style="color:var(--green);font-weight:600">→ العودة إلى المنصة التفاعلية لنظام المنافسات</a>
@@ -247,7 +248,7 @@ $('tab-reg').addEventListener('click',()=>{state.k='reg';state.st='all';render()
 let tm;$('q').addEventListener('input',e=>{clearTimeout(tm);tm=setTimeout(()=>{state.q=e.target.value;render()},180)});
 $('show-text').addEventListener('change',e=>$('list').classList.toggle('hide-text',!e.target.checked));
 $('show-diff').addEventListener('change',e=>$('list').classList.toggle('diff',e.target.checked));
-fetch('data.json').then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(d=>{
+fetch('data.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(d=>{
   rows=d;rows.forEach(r=>{r._s=norm([r.subj,r.title,r.oref,r.notes.join(' '),r.new.map(p=>p.map(x=>x[0]).join(' ')).join(' '),r.old.map(b=>b.paras.map(p=>p.map(x=>x[0]).join(' ')).join(' ')).join(' ')].join(' '))});
   const h=location.hash.slice(1);
   if(/^(law|reg)-/.test(h)){go(h,h.split('-')[0])}else render();
@@ -264,5 +265,7 @@ fetch('data.json').then(r=>{if(!r.ok)throw new Error(r.status);return r.json()})
 <script>
 (()=>{const b=document.getElementById('totop');const f=()=>b.classList.toggle('show',scrollY>500);addEventListener('scroll',f,{passive:true});f();b.addEventListener('click',()=>{scrollTo({top:0,behavior:'instant'});try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}});})();
 </script>
+<script src="track.js?v=1"></script>
+<script>(function(){var t=window.gtplTrack;if(!t)return;t({t:'page',p:'compare'});var last='';function f(){var h=location.hash.slice(1);if(/^(law|reg)-\d+$/.test(h)&&h!==last){last=h;t({t:'art',r:h});}}f();addEventListener('hashchange',f);})();</script>
 </body>
 </html>

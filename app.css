@@ -209,3 +209,8 @@ main .card,main .tile{min-width:0;overflow-wrap:anywhere}
 @media print{.totop{display:none!important}}
 @media (max-width:900px){.totop{bottom:calc(74px + env(safe-area-inset-bottom))}}
 .totop{border:1px solid rgba(255,255,255,.3)}
+/* حساب المستخدم على الجهاز */
+.who{color:#fff;text-decoration:none;background:rgba(255,255,255,.14);border-radius:9px;padding:6px 12px;font-size:14px;white-space:nowrap;max-width:150px;overflow:hidden;text-overflow:ellipsis}
+.who::before{content:"👤 "}
+@media (max-width:900px){.who{margin-inline-start:auto;max-width:110px}.hbtn{margin-inline-start:0}}
+.alist .it.on{background:var(--panel);box-shadow:inset 3px 0 0 var(--green2)}

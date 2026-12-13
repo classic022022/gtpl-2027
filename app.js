@@ -8,7 +8,7 @@ let KB = null;
 const MAIN = () => $('#main');
 
 /* ---------- التخزين المحلي ---------- */
-const SKEY = 'gtpl-v2';
+let SKEY = 'gtpl-v2';
 const DEF = () => ({ v: 2, done: {}, quiz: {}, wrong: {}, fav: {}, notes: {}, hist: [], checks: {}, last: '' });
 let S = DEF(), storeOK = true;
 function loadStore() {
@@ -22,9 +22,77 @@ function loadStore() {
   } catch (e) { storeOK = false; }
 }
 function save() {
+  if (GUEST || LOCKED) return;
   try { localStorage.setItem(SKEY, JSON.stringify(S)); }
   catch (e) { if (storeOK) toast('تعذر حفظ التقدم في هذا المتصفح (قد يكون التصفح الخاص مفعلاً).'); storeOK = false; }
 }
+/* ---------- حسابات الجهاز: لكل مستخدم تقدمه وإجاباته، ويمكن قفلها برمز ---------- */
+const PKEY = 'gtpl-profiles', UKEY = 'gtpl-unlock';
+let PROF = null, GUEST = false, LOCKED = false, WHO = { sel: '', err: '' };
+const keyOf = id => id === 'p1' ? 'gtpl-v2' : 'gtpl-v2:' + id;
+const curProf = () => PROF.list.find(p => p.id === PROF.cur);
+function loadProfiles() {
+  try { PROF = JSON.parse(localStorage.getItem(PKEY)); } catch (e) { PROF = null; }
+  if (!PROF || !Array.isArray(PROF.list) || !PROF.list.length) PROF = { cur: 'p1', list: [{ id: 'p1', name: 'حسابي' }] };
+  PROF.list = PROF.list.filter(p => p && /^p\d+$/.test(p.id) && typeof p.name === 'string');
+  if (!PROF.list.length) PROF.list = [{ id: 'p1', name: 'حسابي' }];
+  if (!PROF.list.some(p => p.id === PROF.cur)) PROF.cur = PROF.list[0].id;
+}
+function saveProfiles() { try { localStorage.setItem(PKEY, JSON.stringify(PROF)); } catch (e) { } }
+function isUnlocked(id) { try { return sessionStorage.getItem(UKEY) === id; } catch (e) { return false; } }
+function setUnlocked(id) { try { if (id) sessionStorage.setItem(UKEY, id); else sessionStorage.removeItem(UKEY); } catch (e) { } }
+function useProfile(id, unlocked) {
+  PROF.cur = id; saveProfiles(); GUEST = false; SKEY = keyOf(id); S = DEF(); loadStore();
+  if (unlocked === true) setUnlocked(id); else if (unlocked === false) setUnlocked('');
+  LOCKED = !!(curProf().pin && !isUnlocked(id));
+  if (LOCKED) { S = DEF(); WHO = { sel: id, err: '' }; }
+}
+async function pinHash(pin, salt) {
+  const txt = salt + ':' + pin;
+  if (window.crypto && crypto.subtle) { const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(txt)); return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join(''); }
+  let h = 2166136261; for (let i = 0; i < txt.length; i++) { h ^= txt.charCodeAt(i); h = Math.imul(h, 16777619); } return 'f' + (h >>> 0).toString(16);
+}
+const newSalt = () => Math.random().toString(36).slice(2) + Date.now().toString(36);
+const validPin = v => /^\d{4,8}$/.test(v);
+function nudgeOff() { try { return localStorage.getItem('gtpl-nudge') === '1' || PROF.list.length > 1; } catch (e) { return true; } }
+function whoBadge() { const el = $('#whoBtn'); if (!el || !PROF) return; el.textContent = GUEST ? 'ضيف' : LOCKED ? 'دخول' : curProf().name; el.title = GUEST ? 'تتصفح كضيف' : 'المستخدم الحالي: ' + curProf().name; }
+function pWho(q) {
+  const add = q && q.get('new') === '1';
+  let h = `<h1>${LOCKED ? 'ادخل إلى حسابك' : 'من يستخدم المنصة؟'}</h1><p class="lead">لكل مستخدم على هذا الجهاز دروسه وإجاباته ومفضلته وملاحظاته، ولا يراها غيره. ضع رمزاً لحسابك حتى لا يفتحه أحد سواك.</p>`;
+  h += `<div class="card alist">${PROF.list.map(p => `<div class="it${p.id === WHO.sel ? ' on' : ''}" data-prof="${p.id}" tabindex="0" role="button"><span class="num">${p.pin ? '🔒' : '👤'}</span><span class="t">${esc(p.name)}${p.id === PROF.cur && !GUEST && !LOCKED ? ' <span class="small muted">(الحالي)</span>' : ''}</span></div>`).join('')}</div>`;
+  const sel = PROF.list.find(p => p.id === WHO.sel);
+  if (sel && sel.pin) h += `<form class="card" id="pinForm" data-id="${sel.id}"><label for="pinIn"><b>رمز ${esc(sel.name)}</b></label><div class="row"><input id="pinIn" class="note-ed" style="min-height:0;flex:1" type="password" inputmode="numeric" autocomplete="off" maxlength="8" required><button class="btn p">دخول</button></div>${WHO.err ? `<p class="small" style="color:var(--bad);margin:6px 0 0">${esc(WHO.err)}</p>` : ''}</form>`;
+  h += add ? `<form class="card" id="newProf"><h3 style="margin-top:0">مستخدم جديد</h3><label for="npName">الاسم</label><input id="npName" class="note-ed" style="min-height:0" maxlength="30" required><label for="npPin" style="display:block;margin-top:8px">رمز من 4 إلى 8 أرقام (اختياري، ويُنصح به)</label><input id="npPin" class="note-ed" style="min-height:0" type="password" inputmode="numeric" autocomplete="new-password" maxlength="8"><div class="row" style="margin-top:8px"><button class="btn p">إنشاء والبدء</button><a class="btn" href="#/who">إلغاء</a></div></form>`
+    : `<div class="row"><a class="btn" href="#/who?new=1">+ مستخدم جديد</a><button class="btn" data-guest="1">تصفح كضيف دون حفظ</button></div>`;
+  h += `<p class="small muted" style="margin-top:14px">الحسابات والتقدم محفوظة في هذا المتصفح فقط ولا تصل إلى أي خادم. الرمز يمنع غيرك من فتح حسابك على هذا الجهاز، فلا تنسه: لا يمكن استرجاعه.</p>`;
+  return { title: 'اختيار المستخدم', html: h };
+}
+function profCard() {
+  const p = curProf();
+  if (GUEST) return `<div class="card"><b>أنت تتصفح كضيف</b><p class="small muted" style="margin:4px 0">لا يُحفظ شيء من تقدمك. اختر حسابك أو أنشئ حساباً لتحفظ دراستك.</p><a class="btn p" href="#/who">اختر حسابك</a></div>`;
+  return `<div class="card"><div class="row" style="justify-content:space-between;align-items:center"><div><b>👤 ${esc(p.name)}</b> <span class="lbl ${p.pin ? 'l-gd' : 'l-dr'}">${p.pin ? 'محمي برمز' : 'بلا رمز'}</span><div class="small muted">تقدمك وإجاباتك لهذا الحساب وحده، ومحفوظة في هذا الجهاز فقط.${p.pin ? '' : ' ضع رمزاً حتى لا يفتح حسابك غيرك على هذا الجهاز.'}</div></div></div>
+  <div class="row" style="margin-top:8px"><button class="btn s" data-pact="rename">تغيير الاسم</button><button class="btn s" data-pact="pin">${p.pin ? 'تغيير الرمز' : 'وضع رمز'}</button>${p.pin ? '<button class="btn s" data-pact="unpin">إزالة الرمز</button><button class="btn s" data-pact="lock">قفل حسابي</button>' : ''}<a class="btn s" href="#/who">تبديل المستخدم</a><a class="btn s" href="#/who?new=1">مستخدم جديد</a>${PROF.list.length > 1 ? '<button class="btn s" data-pact="del" style="color:var(--bad)">حذف هذا الحساب</button>' : ''}</div>
+  <form id="pinSet" class="row" style="margin-top:8px" hidden><input id="ps1" class="note-ed" style="min-height:0;flex:1" type="password" inputmode="numeric" autocomplete="new-password" maxlength="8" placeholder="الرمز الجديد (4–8 أرقام)" aria-label="الرمز الجديد"><input id="ps2" class="note-ed" style="min-height:0;flex:1" type="password" inputmode="numeric" autocomplete="new-password" maxlength="8" placeholder="أعد كتابة الرمز" aria-label="تأكيد الرمز"><button class="btn p">حفظ الرمز</button></form></div>`;
+}
+async function profAction(a) {
+  const p = curProf();
+  if (a === 'rename') { const n = (prompt('اسم الحساب', p.name) || '').trim().slice(0, 30); if (n) { p.name = n; saveProfiles(); route(); } return; }
+  if (a === 'pin') { const f = $('#pinSet'); f.hidden = false; $('#ps1').focus(); return; }
+  if (a === 'unpin') { if (confirm('إزالة الرمز تجعل حسابك مفتوحاً لمن يستخدم هذا الجهاز. هل تريد المتابعة؟')) { delete p.pin; delete p.salt; saveProfiles(); toast('أزيل الرمز.'); route(); } return; }
+  if (a === 'lock') { setUnlocked(''); LOCKED = true; WHO = { sel: p.id, err: '' }; location.hash = '#/who'; route(); return; }
+  if (a === 'del') {
+    if (!confirm(`سيُحذف حساب «${p.name}» وكل تقدمه من هذا الجهاز نهائياً. هل تريد المتابعة؟`)) return;
+    try { localStorage.removeItem(keyOf(p.id)); } catch (e) { }
+    PROF.list = PROF.list.filter(x => x.id !== p.id); setUnlocked(''); saveProfiles();
+    WHO = { sel: '', err: '' }; GUEST = true; S = DEF(); location.hash = '#/who'; route(); toast('حُذف الحساب.');
+  }
+}
+async function whoPick(id) {
+  const p = PROF.list.find(x => x.id === id); if (!p) return;
+  if (!p.pin || (id === PROF.cur && isUnlocked(id))) { useProfile(id, !!p.pin); WHO = { sel: '', err: '' }; afterLogin(); return; }
+  WHO = { sel: id, err: '' }; route(); const i = $('#pinIn'); if (i) i.focus();
+}
+function afterLogin() { const h = location.hash; if (/^#\/who/.test(h) || !h) location.hash = '#/me'; else route(); toast('أهلاً ' + curProf().name); }
 function toast(m) { const t = $('#toast'); t.textContent = m; t.classList.add('on'); clearTimeout(t._t); t._t = setTimeout(() => t.classList.remove('on'), 2600); }
 
 /* ---------- المواد والإحالات ---------- */
@@ -156,6 +224,7 @@ function openPanel(id, p, to, tab, push = true) {
   if (PNL.cur && push && PNL.cur.id !== id) PNL.stack.push(PNL.cur);
   PNL.cur = { id, p: p || '', to: to || '', tab: tab || 'text' };
   renderPanel();
+  if (window.gtplTrack) gtplTrack({ t: 'art', r: id });
   $('#panel').classList.add('on'); $('#scrim').classList.add('on'); $('#panel').setAttribute('aria-hidden', 'false');
   addHist(id);
   setTimeout(() => { const hl = $('#pBody .hl'); if (hl) hl.scrollIntoView({ block: 'center' }); else $('#pBody').scrollTop = 0; $('#pClose').focus({ preventScroll: true }); }, 60);
@@ -462,6 +531,7 @@ const tile = (href, ic, t, p) => `<a class="tile" href="${href}"><span class="ic
 
 function pArt(id) {
   const a = A(id); if (!a) return notFound();
+  if (FRESH && window.gtplTrack) gtplTrack({ t: 'art', r: id });
   const ids = artIds(a.k), i = ids.indexOf(id);
   let h = crumbs([['المواد', '#/browse?k=' + a.k], [short(id)]]);
   h += `<h1>${esc(a.title)} من ${DOC[a.k]}: ${esc(a.subj)}</h1><p class="lead">${esc(a.bab)}${a.fasl && a.fasl !== a.bab ? ' – ' + esc(a.fasl) : ''}</p>`;
@@ -615,7 +685,7 @@ function finishQuiz() {
   const s = ks.filter(k => ans[k]).length;
   ks.forEach(k => { if (ans[k]) delete S.wrong[k]; else S.wrong[k] = t.id; });
   if (t.id !== 'review') S.quiz[t.id] = { s, t: ks.length, d: new Date().toISOString().slice(0, 10) };
-  save();
+  save(); window.gtplTrack && gtplTrack({ t: 'test', p: 'test:' + t.id });
   const pct = Math.round(s / ks.length * 100);
   $('#qres').innerHTML = `<h3 style="margin-top:0">نتيجتك: ${s} من ${ks.length} (${pct}%)</h3><p>${pct >= 80 ? 'ممتاز، أنت متمكن من هذا الموضوع.' : pct >= 50 ? 'جيد، راجع الأسئلة التي أخطأت فيها.' : 'يحسن أن تعيد الدرس ثم تختبر نفسك مرة أخرى.'}</p><div class="row">${Object.keys(S.wrong).length ? '<a class="btn p" href="#/test/review">راجع ما أخطأت فيه</a>' : ''}<a class="btn" href="#/learn">العودة إلى التعلم</a><button class="btn" data-retry="1">أعد الاختبار</button></div>`;
 }
@@ -666,6 +736,7 @@ function pWhat(q) {
   h += `<form class="card" id="whatForm"><label for="wd"><b>صف الحالة</b></label><textarea id="wd" class="note-ed" placeholder="مثال: المقاول تأخر في التنفيذ ويطلب تمديد مدة العقد">${esc(d)}</textarea><div class="row" style="margin-top:8px"><button class="btn p">ابحث عن الإجراء</button></div></form>`;
   if (d) {
     const m = matchCases(d), strong = m.filter(x => x.s >= 3), A2 = findAnswers(d);
+    if (FRESH && window.gtplTrack) gtplTrack({ t: 'what', q: d.slice(0, 500), m: strong.length ? strong[0].w.id : '', n: A2.hits.length });
     h += `<h2>النتيجة</h2>`;
     if (strong.length) {
       const w = strong[0].w;
@@ -761,6 +832,7 @@ function pSearch(q) {
   let h = crumbs([['البحث']]) + `<h1>البحث</h1><form class="row" id="sForm" role="search"><input id="sQ" type="search" class="note-ed" style="min-height:0;flex:1" value="${esc(qs)}" placeholder="كلمة أو عبارة أو رقم مادة (ن23، ل40)" aria-label="بحث"><button class="btn p">ابحث</button></form>`;
   if (!qs.trim()) return { title: 'البحث', html: h + '<p class="muted">اكتب ما تبحث عنه. البحث يتجاهل التشكيل والهمزات.</p>' };
   const { res, toks } = search(qs);
+  if (FRESH && !ty && window.gtplTrack) gtplTrack({ t: 'search', q: qs.slice(0, 500), n: res.length });
   const cnt = {}; res.forEach(r => cnt[r.e.type] = (cnt[r.e.type] || 0) + 1);
   const shown = res.filter(r => !ty || r.e.type === ty);
   h += `<div class="chips" style="margin:10px 0"><a class="chip${!ty ? ' on' : ''}" href="#/search?q=${encodeURIComponent(qs)}">الكل (${res.length})</a>${TYPES.filter(t => cnt[t]).map(t => `<a class="chip${t === ty ? ' on' : ''}" href="#/search?q=${encodeURIComponent(qs)}&t=${encodeURIComponent(t)}">${t} (${cnt[t]})</a>`).join('')}</div>`;
@@ -782,7 +854,8 @@ function pSearch(q) {
 /* سجلي */
 function pMe() {
   const pr = progress();
-  let h = crumbs([['سجلّي']]) + `<h1>سجلّي</h1><p class="lead">كل ما هنا محفوظ في هذا المتصفح فقط${storeOK ? '' : ' (الحفظ غير متاح الآن في هذا المتصفح)'}. يمكنك تصديره ونقله إلى جهاز آخر.</p>`;
+  let h = crumbs([['سجلّي']]) + `<h1>سجلّي</h1><p class="lead">تقدمك وإجاباتك ومفضلتك وملاحظاتك خاصة بك، ومحفوظة في هذا الجهاز فقط ولا تصل إلى أي خادم${storeOK ? '' : ' (الحفظ غير متاح الآن في هذا المتصفح)'}. يمكنك تصديرها ونقلها إلى جهاز آخر.</p>`;
+  h += profCard();
   h += `<div class="card"><b>مستواك: ${pr.level}</b><div class="small muted">${pr.done} من ${pr.total} دروس · ${pr.casesDone} حالات · ${pr.tests} اختبارات${pr.avg !== null ? ` · متوسط ${pr.avg}%` : ''}</div>${pbar(pr.done, pr.total)}<p class="small muted" style="margin:6px 0 0">المستوى: مبتدئ حتى 4 دروس، ومتقدم بعد 12 درساً مع متوسط اختبارات 70% فأكثر.</p></div>`;
   const qd = Object.entries(S.quiz);
   h += `<h2>نتائج الاختبارات</h2>` + (qd.length ? `<div class="card"><ul class="clean">${qd.map(([id, r]) => { const t = KB.tests.find(x => x.id === id); return t ? `<li style="padding:5px 0;border-bottom:1px solid var(--line)"><a href="#/test/${id}">${esc(t.title)}</a> – ${r.s} من ${r.t} <span class="small muted">(${esc(r.d)})</span></li>` : ''; }).join('')}</ul></div>` : '<p class="muted">لم تختبر نفسك بعد.</p>');
@@ -798,7 +871,7 @@ function pMe() {
   if (prog.length) h += `<h2>قوائم تحقق بدأتها</h2><div class="card"><ul class="dots">${prog.map(x => `<li><a href="${x.h}">${esc(x.l)}</a> – ${x.n} من ${x.t}</li>`).join('')}</ul></div>`;
   const hist = S.hist.filter(A).slice(0, 20);
   h += `<h2>آخر ما تصفحته</h2>` + (hist.length ? `<div class="chips">${hist.map(id => `<button class="chip" data-open="${id}">${esc(short(id))} – ${esc(A(id).subj)}</button>`).join('')}</div>` : '<p class="muted">لا يوجد.</p>');
-  h += `<h2>نقل البيانات</h2><div class="row"><button class="btn" data-export="1">تصدير سجلي</button><label class="btn">استيراد سجل<input type="file" accept="application/json,.json" id="imp" hidden></label><button class="btn" data-wipe="1" style="color:var(--bad)">مسح كل السجل</button></div>`;
+  h += `<h2>نقل البيانات</h2><div class="row"><button class="btn" data-export="1">تصدير سجلي</button><label class="btn">استيراد سجل<input type="file" accept="application/json,.json" id="imp" hidden></label><button class="btn" data-wipe="1" style="color:var(--bad)">مسح سجل هذا الحساب</button></div>`;
   return { title: 'سجلّي', html: h };
 }
 
@@ -820,7 +893,7 @@ function pSources() {
   <li>مفاتيح إجابات أسئلة الاختيار راجعناها مقابل خياراتها، وصححنا أرقام مواد خاطئة في عناوين درس الجديد والمعدل وفق النص.</li>
   <li>صححنا خمس كلمات مجزأة في نصوص صفحة المقارنة (ن27، ن48، ن81، ن86، ن96) وحذفنا عنوان باب التصق بآخر ل178.</li></ul></div>`;
   h += `<h2>حدود المنصة</h2><div class="box warn"><ul class="dots"><li>لا تعطي المنصة حكماً لحالة لا يغطيها الدليل، وتحيلك إلى النص أو الإدارة القانونية.</li><li>لم تصدر بعد آلية الوزير للأحكام الانتقالية، ولا لائحة التفضيل الجديدة، ولا نماذج العقود الجديدة؛ ستضاف عند صدورها.</li><li>${esc(KB.meta.disclaimer)}</li></ul></div>`;
-  h += `<h2>سجل التحديثات</h2><div class="card"><ul class="dots"><li>2026-12-12: إطلاق المنصة التفاعلية (النصوص المترابطة، التعلم والاختبارات، دورة الشراء، «ماذا أفعل؟»، الخريطة، البحث، السجل). صفحة المقارنة السابقة باقية كما هي.</li></ul></div>`;
+  h += `<h2>سجل التحديثات</h2><div class="card"><ul class="dots"><li>2026-12-13: مطابقة النصوص السابقة في صفحة المقارنة مع النسخة المحدثة من النظام الحالي ولائحته (الإصدار 05، يونيو 2026)، وحسابات خاصة لكل مستخدم على الجهاز مع رمز دخول.</li><li>2026-12-12: إطلاق المنصة التفاعلية (النصوص المترابطة، التعلم والاختبارات، دورة الشراء، «ماذا أفعل؟»، الخريطة، البحث، السجل). صفحة المقارنة السابقة باقية كما هي.</li></ul></div>`;
   return { title: 'المصادر والتحقق', html: h };
 }
 function notFound() { return { title: 'غير موجودة', html: '<h1>الصفحة غير موجودة</h1><p><a href="#/">العودة إلى الرئيسية</a></p>' }; }
@@ -832,18 +905,25 @@ const ROUTES = [
   [/^\/cycle$/, pCycle], [/^\/cycle\/(\d+)$/, pStage], [/^\/risks$/, pRisks], [/^\/what$/, pWhat], [/^\/what\/(w\d+)$/, pWhatCase],
   [/^\/map$/, pMap], [/^\/map\/(m\d+)$/, pMapTopic], [/^\/map\/a\/((?:law|reg)-\d+)$/, pMapArt], [/^\/search$/, pSearch], [/^\/me$/, pMe], [/^\/sources$/, pSources]
 ];
+let FRESH = true, LASTH = null;
 function route() {
   if (!KB) return;
   let h = location.hash.replace(/^#/, '');
   if (/^(law|reg)-(\d+|old-.*)$/.test(h)) { location.replace('compare.html#' + h); return; }
   const [path, qs] = h.split('?'); const q = new URLSearchParams(qs || '');
   let out = null;
+  FRESH = location.hash !== LASTH; LASTH = location.hash;
   try {
-    for (const [re, fn] of ROUTES) { const m = (path || '/').match(re); if (m) { out = fn(...m.slice(1), q); break; } }
+    if (LOCKED || path === '/who') out = pWho(q);
+    else for (const [re, fn] of ROUTES) { const m = (path || '/').match(re); if (m) { out = fn(...m.slice(1), q); break; } }
     if (!out) out = notFound();
   } catch (e) { console.error(e); out = { title: 'خطأ', html: `<div class="err">حدث خطأ أثناء عرض هذه الصفحة. <a href="#/">العودة إلى الرئيسية</a></div>` }; }
   closePanel(); $('#menu').classList.remove('on');
+  if (!GUEST && !LOCKED && /^\/(learn)?$/.test(path || '/') && !curProf().pin && !nudgeOff()) out.html = `<div class="box gd small" style="margin-top:10px" id="nudge">تقدمك في الدروس والاختبارات خاص بك ومحفوظ في هذا الجهاز. إن كان الجهاز يستخدمه غيرك، <a href="#/me">ضع رمزاً لحسابك</a> أو <a href="#/who?new=1">أنشئ حساباً لكل مستخدم</a>. <button class="btn s" data-nudge="1">لا حاجة</button></div>` + out.html;
+  if (GUEST && path !== '/who') out.html = `<div class="box warn small" style="margin-top:10px">تتصفح كضيف ولا يُحفظ تقدمك. <a href="#/who">اختر حسابك</a></div>` + out.html;
   MAIN().innerHTML = out.html;
+  whoBadge();
+  if (FRESH && !LOCKED && window.gtplTrack) gtplTrack({ t: 'page', p: (path || '/').slice(0, 120) });
   document.title = out.title + ' | منصة نظام المنافسات';
   const sec = (path || '/').split('/')[1] || 'home';
   const nav = { a: 'browse', test: 'learn', risks: 'cycle', search: '', sources: '' }[sec] ?? sec;
@@ -863,11 +943,11 @@ function onClick(e) {
   const tb = t.closest('[data-ptab]');
   if (tb) { PNL.cur.tab = tb.dataset.ptab; renderPanel(); $('#pBody').scrollTop = 0; return; }
   const fav = t.closest('[data-fav]');
-  if (fav) { const id = fav.dataset.fav; if (S.fav[id]) delete S.fav[id]; else S.fav[id] = 1; save(); toast(S.fav[id] ? 'أضيفت إلى المفضلة' : 'أزيلت من المفضلة'); if (PNL.cur) renderPanel(); if (location.hash.startsWith('#/me') || location.hash.startsWith('#/a/')) route(); return; }
+  if (fav) { const id = fav.dataset.fav; if (S.fav[id]) delete S.fav[id]; else { S.fav[id] = 1; window.gtplTrack && gtplTrack({ t: 'act', p: 'fav', r: id }); } save(); toast(S.fav[id] ? 'أضيفت إلى المفضلة' : 'أزيلت من المفضلة'); if (PNL.cur) renderPanel(); if (location.hash.startsWith('#/me') || location.hash.startsWith('#/a/')) route(); return; }
   const cp = t.closest('[data-copy]');
-  if (cp) { const a = A(cp.dataset.copy); const txt = `${full(a.id)} (${a.subj})\n` + a.text.map(plain).join('\n') + `\n— ${a.k === 'law' ? KB.meta.law.instrument : KB.meta.reg.instrument}`; copyText(txt); return; }
+  if (cp) { const a = A(cp.dataset.copy); const txt = `${full(a.id)} (${a.subj})\n` + a.text.map(plain).join('\n') + `\n— ${a.k === 'law' ? KB.meta.law.instrument : KB.meta.reg.instrument}`; copyText(txt); window.gtplTrack && gtplTrack({ t: 'act', p: 'copy', r: a.id }); return; }
   const dn = t.closest('[data-done]');
-  if (dn) { const id = dn.dataset.done; if (S.done[id]) delete S.done[id]; else S.done[id] = new Date().toISOString().slice(0, 10); save(); dn.outerHTML = markBtn(id); if (S.done[id]) toast('أحسنت، سجلت الدرس مكتملاً.'); return; }
+  if (dn) { const id = dn.dataset.done; if (S.done[id]) delete S.done[id]; else S.done[id] = new Date().toISOString().slice(0, 10); save(); dn.outerHTML = markBtn(id); if (S.done[id]) window.gtplTrack && gtplTrack({ t: 'learn', p: 'learn:' + id }); if (S.done[id]) toast('أحسنت، سجلت الدرس مكتملاً.'); return; }
   const rv = t.closest('[data-reveal]');
   if (rv) { const el = document.getElementById(rv.dataset.reveal); el.hidden = false; rv.remove(); return; }
   const rs = t.closest('[data-reset]');
@@ -880,8 +960,14 @@ function onClick(e) {
   if (sf) { const ok = sf.dataset.ok === '1'; qRecord(sf.dataset.self, ok); sf.parentElement.innerHTML = `<span class="small ${ok ? 'done' : ''}">${ok ? '✓ سجلتها صحيحة' : 'سجلتها للمراجعة'}</span>`; return; }
   if (t.closest('[data-finish]')) { finishQuiz(); return; }
   if (t.closest('[data-retry]')) { route(); return; }
-  if (t.closest('[data-export]')) { const b = new Blob([JSON.stringify(S, null, 1)], { type: 'application/json' }); const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = 'gtpl-sijilli.json'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000); return; }
-  if (t.closest('[data-wipe]')) { if (confirm('سيُمسح كل تقدمك ومفضلتك وملاحظاتك في هذا المتصفح. هل تريد المتابعة؟')) { S = DEF(); save(); route(); toast('مُسح السجل.'); } return; }
+  if (t.closest('[data-export]')) { const b = new Blob([JSON.stringify(S, null, 1)], { type: 'application/json' }); const a = document.createElement('a'); a.href = URL.createObjectURL(b); window.gtplTrack && gtplTrack({ t: 'act', p: 'export' }); a.download = 'gtpl-sijilli-' + (curProf().name || 'hisabi').replace(/[^\p{L}\p{N}]+/gu, '-') + '.json'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000); return; }
+  if (t.closest('[data-wipe]')) { if (confirm('سيُمسح كل تقدمك ومفضلتك وملاحظاتك في هذا الحساب. هل تريد المتابعة؟')) { S = DEF(); save(); route(); toast('مُسح السجل.'); } return; }
+  if (t.closest('[data-nudge]')) { try { localStorage.setItem('gtpl-nudge', '1'); } catch (x) { } const n = $('#nudge'); if (n) n.remove(); return; }
+  const pf = t.closest('[data-prof]');
+  if (pf) { whoPick(pf.dataset.prof); return; }
+  const pa = t.closest('[data-pact]');
+  if (pa) { profAction(pa.dataset.pact); return; }
+  if (t.closest('[data-guest]')) { setUnlocked(''); GUEST = true; LOCKED = false; S = DEF(); WHO = { sel: '', err: '' }; location.hash = '#/'; route(); return; }
   if (t.closest('[data-close-menu]')) { $('#menu').classList.remove('on'); return; }
 }
 function updCl(box) { const p = box.dataset.cl, tot = +box.dataset.total; let n = 0; for (let i = 0; i < tot; i++) if (S.checks[p + i]) n++; $('.clc', box).textContent = `${n} من ${tot} مكتمل`; $('.bar i', box).style.width = Math.round(n / tot * 100) + '%'; if (n === tot && tot) toast('اكتملت القائمة.'); }
@@ -897,13 +983,13 @@ function onChange(e) {
   if (t.id === 'wst') { location.hash = t.value ? '#/what?st=' + t.value : '#/what'; return; }
   if (t.id === 'wtp') { location.hash = t.value ? '#/what?tp=' + t.value : '#/what'; return; }
   if (t.id === 'imp' && t.files[0]) {
-    const r = new FileReader(); r.onload = () => { try { const d = JSON.parse(r.result); if (!d || typeof d !== 'object' || !('done' in d)) throw 0; localStorage.setItem(SKEY, JSON.stringify(d)); loadStore(); save(); route(); toast('استُورد السجل.'); } catch (x) { toast('الملف ليس سجلاً صالحاً.'); } }; r.readAsText(t.files[0]);
+    const r = new FileReader(); r.onload = () => { try { const d = JSON.parse(r.result); if (!d || typeof d !== 'object' || !('done' in d)) throw 0; if (GUEST) { toast('اختر حسابك أولاً ثم استورد السجل.'); return; } localStorage.setItem(SKEY, JSON.stringify(d)); loadStore(); save(); route(); toast('استُورد السجل.'); } catch (x) { toast('الملف ليس سجلاً صالحاً.'); } }; r.readAsText(t.files[0]);
   }
 }
 let noteT;
 function onInput(e) {
   const t = e.target;
-  if (t.dataset.note) { clearTimeout(noteT); noteT = setTimeout(() => { const v = t.value; if (v.trim()) S.notes[t.dataset.note] = v; else delete S.notes[t.dataset.note]; save(); }, 400); return; }
+  if (t.dataset.note) { clearTimeout(noteT); noteT = setTimeout(() => { const v = t.value; if (v.trim() && !S.notes[t.dataset.note]) window.gtplTrack && gtplTrack({ t: 'act', p: 'note', r: t.dataset.note }); if (v.trim()) S.notes[t.dataset.note] = v; else delete S.notes[t.dataset.note]; save(); }, 400); return; }
   if (t.id === 'bf') { clearTimeout(noteT); noteT = setTimeout(() => { $('#blist').innerHTML = browseList(t.dataset.k, t.value, $('#bst').value); history.replaceState(null, '', `#/browse?k=${t.dataset.k}${t.value ? '&q=' + encodeURIComponent(t.value) : ''}${$('#bst').value ? '&st=' + encodeURIComponent($('#bst').value) : ''}`); }, 200); }
 }
 function onSubmit(e) {
@@ -913,17 +999,34 @@ function onSubmit(e) {
   else if (f.id === 'msearch') go($('#mq').value);
   else if (f.id === 'homeSearch') go($('#homeQ').value);
   else if (f.id === 'sForm') go($('#sQ').value);
+  else if (f.id === 'pinForm') { const id = f.dataset.id, p = PROF.list.find(x => x.id === id), v = $('#pinIn').value; if (!p) return; pinHash(v, p.salt || '').then(hh => { if (hh === p.pin) { useProfile(id, true); WHO = { sel: '', err: '' }; afterLogin(); } else { WHO.err = 'الرمز غير صحيح.'; route(); const i = $('#pinIn'); if (i) i.focus(); } }); }
+  else if (f.id === 'newProf') {
+    const name = $('#npName').value.trim().slice(0, 30), pin = $('#npPin').value.trim();
+    if (!name) { toast('اكتب الاسم.'); return; }
+    if (pin && !validPin(pin)) { toast('الرمز من 4 إلى 8 أرقام.'); return; }
+    let n = 1; while (PROF.list.some(x => x.id === 'p' + n)) n++;
+    const p = { id: 'p' + n, name }; PROF.list.push(p);
+    const done = () => { saveProfiles(); try { localStorage.removeItem(keyOf(p.id)); } catch (x) { } useProfile(p.id, true); WHO = { sel: '', err: '' }; location.hash = '#/me'; toast('أهلاً ' + name); };
+    if (pin) { p.salt = newSalt(); pinHash(pin, p.salt).then(hh => { p.pin = hh; done(); }); } else done();
+  }
+  else if (f.id === 'pinSet') {
+    const a = $('#ps1').value.trim(), b = $('#ps2').value.trim(), p = curProf();
+    if (!validPin(a)) { toast('الرمز من 4 إلى 8 أرقام.'); return; }
+    if (a !== b) { toast('الرمزان غير متطابقين.'); return; }
+    p.salt = newSalt(); pinHash(a, p.salt).then(hh => { p.pin = hh; saveProfiles(); setUnlocked(p.id); toast('حُفظ الرمز. سيُطلب عند فتح المنصة من جديد.'); route(); });
+  }
   else if (f.id === 'whatForm') { const d = $('#wd').value.trim(); location.hash = d ? '#/what?d=' + encodeURIComponent(d) : '#/what'; }
   else if (f.id === 'mapArt') { const v = norm($('#mapArtQ').value); const m = v.match(/^(ن|ل|نظام|لائحه)?\s*(\d{1,3})$/); const k = m && /^ل|لائحه/.test(m[1] || '') ? 'reg' : 'law'; const id = m ? k + '-' + m[2] : ''; if (A(id)) location.hash = '#/map/a/' + id; else toast('اكتب رقم مادة صحيحاً، مثل ن23 أو ل40.'); }
 }
 function onKey(e) {
   if (e.key === 'Escape') { if ($('#panel').classList.contains('on')) closePanel(); $('#menu').classList.remove('on'); }
-  if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('[data-open][role=button],svg.graph .n')) { e.preventDefault(); e.target.click ? e.target.click() : e.target.dispatchEvent(new MouseEvent('click', { bubbles: true })); }
+  if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('[data-open][role=button],[data-prof][role=button],svg.graph .n')) { e.preventDefault(); e.target.click ? e.target.click() : e.target.dispatchEvent(new MouseEvent('click', { bubbles: true })); }
 }
 
 /* ---------- البدء ---------- */
 function boot() {
-  loadStore();
+  loadProfiles();
+  useProfile(PROF.cur);
   document.addEventListener('click', onClick);
   document.addEventListener('change', onChange);
   document.addEventListener('input', onInput);
