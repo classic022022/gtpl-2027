@@ -198,6 +198,7 @@ mark{background:var(--hl);color:inherit;border-radius:3px}
 .menu{position:fixed;inset:0;z-index:50;background:var(--card);padding:16px;overflow-y:auto;display:none}
 .menu.on{display:block}
 .menu a{display:block;padding:12px 6px;border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink);font-size:17px}
+.sig{margin-top:14px;padding-top:12px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:center;font-size:15px;color:var(--ink)}.sig .li{display:inline-flex;gap:6px;align-items:center;color:var(--ink);text-decoration:none;background:var(--card);border:1px solid var(--line);padding:4px 12px;border-radius:999px}.sig .li svg{flex:none}.disc{margin-top:8px}
 @media print{.hdr,.bnav,.panel,.scrim,.foot,.noprint{display:none!important}body{background:#fff}}
 
 .ans-t a.ref{white-space:normal;overflow-wrap:anywhere}

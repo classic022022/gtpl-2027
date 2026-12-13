@@ -6,7 +6,7 @@ let T = {}, D = null, askF = 'all', askQ = '';
 const PAGES = [[/^\/$/, 'الرئيسية'], [/^\/browse/, 'تصفح المواد'], [/^\/learn\/l1/, 'الدرس الأول'], [/^\/learn\/g\/(g\d+)/, m => 'درس: ' + (T['g-' + m[1]] || m[1])], [/^\/learn\/changes/, 'الجديد والمعدل'], [/^\/learn\/case\/(c\d+)/, m => 'حالة عملية: ' + (T['case-' + m[1]] || m[1])], [/^\/learn\/cases/, 'الحالات العملية'], [/^\/learn\/tests/, 'الاختبارات'], [/^\/learn/, 'التعلم'],
   [/^\/test\/(t\d+)/, m => 'اختبار: ' + (T['test-' + m[1]] || m[1])], [/^\/test\/review/, 'مراجعة الأخطاء'], [/^\/cycle\/(\d+)/, m => 'دورة الشراء: ' + (T['cycle-' + m[1]] || m[1])], [/^\/cycle/, 'دورة الشراء'], [/^\/risks/, 'المخاطر وقوائم التحقق'],
   [/^\/what\/(w\d+)/, m => 'ماذا أفعل؟: ' + (T[m[1]] || m[1])], [/^\/what/, 'ماذا أفعل؟'], [/^\/map\/a\/((?:law|reg)-\d+)/, m => 'خريطة: ' + (T[m[1]] || m[1])], [/^\/map\/(m\d+)/, m => 'خريطة: ' + (T['map-' + m[1]] || m[1])], [/^\/map/, 'خريطة النظام'],
-  [/^\/a\/((?:law|reg)-\d+)/, m => 'صفحة المادة: ' + (T[m[1]] || m[1])], [/^\/search/, 'البحث'], [/^\/me/, 'سجلّي'], [/^\/sources/, 'المصادر والتحقق'], [/^compare/, 'صفحة المقارنة'], [/^\/who/, 'اختيار المستخدم']];
+  [/^\/a\/((?:law|reg)-\d+)/, m => 'صفحة المادة: ' + (T[m[1]] || m[1])], [/^\/search/, 'البحث'], [/^\/me/, 'سجلّي'], [/^\/sources/, 'المصادر والتحقق'], [/^\/disclaimer/, 'إخلاء المسؤولية'], [/^compare/, 'صفحة المقارنة'], [/^\/who/, 'اختيار المستخدم']];
 function pageName(p) { for (const [re, l] of PAGES) { const m = String(p).match(re); if (m) return typeof l === 'function' ? l(m) : l; } return p; }
 function table(rows, head, cell, max) {
   if (!rows || !rows.length) return '<p class="muted small">لا توجد بيانات في هذه الفترة.</p>';
@@ -14,7 +14,7 @@ function table(rows, head, cell, max) {
   return `<table><thead><tr>${head.map(h => `<th>${h}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr>${cell(r, top)}</tr>`).join('')}</tbody></table>`;
 }
 const barCell = (label, n, top) => `<td>${label}<div class="bar"><i style="width:${Math.round(n / top * 100)}%"></i></div></td><td class="n">${fmt(n)}</td>`;
-const SEC = { home: 'الرئيسية', what: 'ماذا أفعل؟', cycle: 'دورة الشراء', risks: 'المخاطر وقوائم التحقق', map: 'خريطة النظام', learn: 'التعلم والدروس', test: 'الاختبارات', browse: 'تصفح المواد', a: 'صفحات المواد', search: 'البحث', me: 'سجلّي', sources: 'المصادر', compare: 'صفحة المقارنة', who: 'اختيار المستخدم' };
+const SEC = { home: 'الرئيسية', what: 'ماذا أفعل؟', cycle: 'دورة الشراء', risks: 'المخاطر وقوائم التحقق', map: 'خريطة النظام', learn: 'التعلم والدروس', test: 'الاختبارات', browse: 'تصفح المواد', a: 'صفحات المواد', search: 'البحث', me: 'سجلّي', sources: 'المصادر', disclaimer: 'إخلاء المسؤولية', compare: 'صفحة المقارنة', who: 'اختيار المستخدم' };
 const ACT = { copy: 'نسخ نص مادة', fav: 'إضافة مادة للمفضلة', note: 'كتابة ملاحظة على مادة', export: 'تصدير السجل' };
 const DAYS = ['الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
 function itemName(p) {
