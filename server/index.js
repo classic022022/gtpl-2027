@@ -7,8 +7,8 @@ const crypto = require('crypto');
 const path = require('path');
 
 const PORT = process.env.PORT || 3000;
-const SB_URL = (process.env.SUPABASE_URL || '').replace(/\/+$/, '');
-const SB_KEY = process.env.SUPABASE_SERVICE_KEY || '';
+const SB_URL = (process.env.SUPABASE_URL || '').trim().replace(/\/+$/, '');
+const SB_KEY = (process.env.SUPABASE_SERVICE_KEY || '').replace(/\s+/g, ''); // يحذف المسافات والأسطر الزائدة عند اللصق
 const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || '';
 const ORIGINS = (process.env.ALLOWED_ORIGINS || 'https://classic022022.github.io').split(',').map(s => s.trim()).filter(Boolean);
 const MEMORY = !SB_URL || !SB_KEY; // وضع التجربة المحلي: يحفظ في الذاكرة فقط
