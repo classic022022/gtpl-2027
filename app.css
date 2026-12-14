@@ -278,3 +278,6 @@ h2{font-weight:600}
  .rail a i{transition:border-color .15s,color .15s}
 }
 :focus-visible{outline:2px solid var(--saf);outline-offset:2px}
+.nav{flex-wrap:nowrap}
+@media (max-width:1200px){.nav a{padding-inline:7px;font-size:14.5px}.hsearch{min-width:0;flex:0 1 190px}.brand small{display:none}}
+@media (max-width:1000px){.hsearch{display:none}}
