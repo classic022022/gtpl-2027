@@ -188,7 +188,7 @@ function relationsHTML(a) {
 }
 
 /* رسم العلاقات: المادة في المركز وما يرتبط بها حولها */
-const RCOL = { 'rt-x': '#0d5c3a', 'rt-c': '#1d4f91', 'rt-p': '#b07a12', 'rt-e': '#b42318', 'rt-i': '#7c8a83' };
+const RCOL = { 'rt-x': '#1c3a63', 'rt-c': '#1d4f91', 'rt-p': '#b07a12', 'rt-e': '#b42318', 'rt-i': '#7c8a83' };
 function graphSVG(center, nodes) {
   // nodes: [{id,label,cls,title,href|ref}]
   const N = nodes.length, sm = window.innerWidth < 600, W = sm ? 430 : 640, H = sm ? (N > 16 ? 480 : 430) : (N > 16 ? 560 : 460), cx = W / 2, cy = H / 2, R = Math.min(W, H) / 2 - (sm ? 40 : 50);
@@ -200,7 +200,7 @@ function graphSVG(center, nodes) {
     const act = n.ref ? `data-ref="${n.ref}"` : `data-href="${n.href}"`;
     circ += `<g class="n" ${act} tabindex="0" role="button" aria-label="${esc(n.title)}"><title>${esc(n.title)}</title>${n.sq ? `<rect x="${(x - 34).toFixed(1)}" y="${(y - 16).toFixed(1)}" width="68" height="32" rx="7" fill="var(--card)" stroke="${col}" stroke-width="2"/>` : `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="23" fill="var(--card)" stroke="${col}" stroke-width="2"/>`}<text x="${x.toFixed(1)}" y="${(y + 5).toFixed(1)}" text-anchor="middle">${esc(n.label)}</text></g>`;
   });
-  return `<svg class="graph" viewBox="0 0 ${W} ${H}" role="img" aria-label="رسم الارتباطات">${lines}${circ}<g><circle cx="${cx}" cy="${cy}" r="${center.length > 8 ? 52 : 38}" fill="#0d5c3a"/>${centerText(center, cx, cy)}</g></svg>`;
+  return `<svg class="graph" viewBox="0 0 ${W} ${H}" role="img" aria-label="رسم الارتباطات">${lines}${circ}<g><circle cx="${cx}" cy="${cy}" r="${center.length > 8 ? 52 : 38}" fill="#1c3a63"/>${centerText(center, cx, cy)}</g></svg>`;
 }
 function centerText(c, cx, cy) {
   const w = c.split(' '); let l1 = c, l2 = '';
@@ -505,29 +505,37 @@ function crumbs(list) { return `<nav class="crumbs" aria-label="المسار"><a
 function daysTo(d) { const t = new Date(d + 'T00:00:00+03:00') - new Date(); return Math.ceil(t / 864e5); }
 
 function pHome() {
-  const d = daysTo(KB.meta.effective), pr = progress();
+  const d = daysTo(KB.meta.effective);
   const nrel = Object.values(KB.arts).reduce((s, a) => s + (a.rel || []).length, 0);
-  let h = `<section class="hero"><h1>نظام المنافسات والمشتريات الحكومية ولائحته التنفيذية</h1>
-  <p>اختر موضوعاً أو صف حالتك، وستجد الحكم والنص الرسمي ومصدره والمواد المرتبطة والإجراء خطوة بخطوة، دون أن تحتاج إلى معرفة أرقام المواد.</p>
-  <form class="bigsearch" id="homeSearch" role="search"><input id="homeQ" type="search" placeholder="مثال: تمديد العقد، عرض وحيد، الضمان النهائي، ل40" aria-label="بحث"><button class="btn p">ابحث</button></form>
-  <div class="stat"><div><b>101</b>مادة في النظام</div><div><b>180</b>مادة في اللائحة</div><div><b>${nrel.toLocaleString('en')}</b>ارتباط بين المواد</div><div><b>${d > 0 ? d + ' يوماً' : 'ساريان'}</b>${d > 0 ? 'على العمل بهما (2 يناير 2027م)' : 'منذ 2 يناير 2027م'}</div></div></section>`;
-  if (S.last && S.last !== '#/') h += `<div class="card row" style="justify-content:space-between;margin-bottom:12px"><span>تابع التعلم من حيث توقفت.</span><a class="btn p" href="${esc(S.last)}">متابعة</a></div>`;
-  h += `<h2>ماذا تريد أن تفعل؟</h2><div class="grid">
-  ${tile('#/what', '؟', 'ماذا أفعل؟', 'صف حالتك أو اختر مشكلة شائعة، واحصل على الإجراء خطوة بخطوة مع المواد.')}
-  ${tile('#/cycle', '↻', 'دليل دورة الشراء', '18 مرحلة من الاحتياج إلى إقفال العقد، لكل مرحلة إجراءاتها ومستنداتها وقائمة تحقق.')}
-  ${tile('#/map', '⌘', 'خريطة العلاقات', 'الموضوعات ومواد النظام واللائحة المرتبطة بها ونوع كل علاقة وسببها.')}
-  ${tile('#/learn', '✎', 'تعلّم واختبر نفسك', `مسار من الأساسيات إلى المتقدم، 147 سؤالاً، ومستواك الآن: ${pr.level}.`)}
-  ${tile('#/browse', '§', 'تصفح المواد', 'نصوص النظام واللائحة كاملة، مرتبة بالأبواب والفصول، مع الشرح والارتباطات.')}
-  ${tile('#/risks', '⚠', 'المخاطر وقوائم التحقق', '23 خطراً شائعاً وخمس قوائم تحقق تفاعلية قبل الطرح وأثناءه وبعده.')}
+  const tryQ = ['تمديد العقد', 'عرض وحيد', 'الضمان النهائي', 'الشراء المباشر'];
+  let h = `<section class="home-top"><div>
+  <div class="eff">${d > 0 ? `<b>بقي ${d} يوماً</b><span>على العمل بالنظام الجديد في 2 يناير 2027م</span>` : '<b>النظام الجديد ساري</b><span>منذ 2 يناير 2027م</span>'}</div>
+  <h1>اسأل عن حالتك، وخذ الحكم من نصّه</h1>
+  <p class="sub">نظام المنافسات والمشتريات الحكومية (م/76) ولائحته التنفيذية، مترابطان مادةً بمادة، مع خطوات تطبيقية لكل مرحلة شراء.</p>
+  <div class="ask"><form id="homeSearch" role="search"><input id="homeQ" type="search" placeholder="اكتب موضوعاً أو رقم مادة، مثل: ل40" aria-label="بحث في النظام واللائحة"><button>ابحث</button></form>
+  <div class="try"><span>جرّب:</span>${tryQ.map(t => `<a href="#/search?q=${encodeURIComponent(t)}">${t}</a>`).join('')}</div></div>
+  </div>
+  <ul class="facts" aria-label="محتوى المنصة"><li><b>101</b><span>مادة في النظام</span></li><li><b>180</b><span>مادة في اللائحة التنفيذية</span></li><li><b>${nrel.toLocaleString('en')}</b><span>إحالة تفتح نص المادة المرتبطة</span></li><li><b>${KB.cycle.length}</b><span>مرحلة في دورة الشراء</span></li></ul>
+  </section>`;
+  if (S.last && S.last !== '#/') h += `<div class="continue"><span>تابع من حيث توقفت.</span><a class="btn p s" href="${esc(S.last)}">متابعة</a></div>`;
+  h += `<div class="rail-h"><h2>دورة الشراء من الاحتياج إلى إقفال العقد</h2><a href="#/cycle">الدليل كاملاً</a></div>
+  <nav class="rail" aria-label="مراحل دورة الشراء">${KB.cycle.map(c => { const p = stageProgress(c); return `<a href="#/cycle/${c.n}" class="${p.t && p.n === p.t ? 'ok' : ''}"><i>${c.n}</i>${esc(c.name)}<small>${esc(c.owner || '')}</small></a>`; }).join('')}</nav>`;
+  h += `<section class="home-sec"><h2>أقسام المنصة</h2><div class="idx">
+  ${tile('#/what', '؟', 'ماذا أفعل؟', 'صف حالتك أو اختر مشكلة شائعة، وخذ الإجراء خطوة بخطوة مع مواده.')}
+  ${tile('#/browse', '§', 'تصفح المواد', 'النظام واللائحة كاملين بالأبواب والفصول، مع الشرح والإحالات.')}
+  ${tile('#/learn', '✎', 'تعلّم واختبر نفسك', `دروس من الأساسيات إلى المتقدم و147 سؤالاً. مستواك الآن: ${progress().level}.`)}
+  ${tile('#/map', '⌘', 'خريطة العلاقات', 'كل موضوع ومواد النظام واللائحة المرتبطة به ونوع العلاقة.')}
+  ${tile('#/risks', '⚠', 'المخاطر وقوائم التحقق', '23 خطراً شائعاً وخمس قوائم تحقق قبل الطرح وأثناءه وبعده.')}
   ${tile('compare.html', '⇄', 'المقارنة مع النظام السابق', 'النص السابق والجديد لكل مادة، والتغييرات ملوّنة.')}
-  ${tile('#/me', '★', 'سجلّي', 'المفضلة والملاحظات وما تصفحته ونتائج الاختبارات.')}
-  </div>`;
-  h += `<h2>حالات شائعة</h2><div class="chips">${KB.whatdo.map(w => `<a class="chip" href="#/what/${w.id}">${esc(w.title.replace(/[؟?]$/, ''))}</a>`).join('')}</div>`;
-  h += `<h2>الموضوعات</h2><div class="chips">${KB.map.map(m => `<a class="chip" href="#/map/${m.id}">${esc(m.topic)}</a>`).join('')}</div>`;
-  h += `<div class="box gd" style="margin-top:22px"><h4>كيف تقرأ المحتوى</h4><p>${L_OFF} النص كما صدر. ${L_EXP} تبسيط للفهم. ${L_GD} خطوات عملية مبنية على المواد. ${L_AUTO} اقتراح آلي يحتاج تحققاً. المرجع عند أي اختلاف هو النص الرسمي. <a href="#/sources">المصادر وطريقة التحقق</a></p></div>`;
+  ${tile('#/me', '★', 'سجلّي', 'مفضلتك وملاحظاتك وما تصفحته ونتائج اختباراتك.')}
+  ${tile('#/sources', '✓', 'المصادر والتحقق', 'من أين أُخذت النصوص، وكيف تتحقق منها بنفسك.')}
+  </div></section>`;
+  h += `<section class="home-sec"><h2>أسئلة يتكرر طرحها</h2><ul class="cases">${KB.whatdo.map(w => `<li><a href="#/what/${w.id}">${esc(w.title.replace(/[؟?]$/, ''))}</a></li>`).join('')}</ul></section>`;
+  h += `<section class="home-sec"><h2>الموضوعات</h2><div class="chips" style="margin-top:8px">${KB.map.map(m => `<a class="chip" href="#/map/${m.id}">${esc(m.topic)}</a>`).join('')}</div></section>`;
+  h += `<div class="box gd" style="margin-top:32px"><h4>كيف تقرأ المحتوى</h4><p>${L_OFF} النص كما صدر. ${L_EXP} تبسيط للفهم. ${L_GD} خطوات عملية مبنية على المواد. ${L_AUTO} اقتراح آلي يحتاج تحققاً. المرجع عند أي اختلاف هو النص الرسمي. <a href="#/sources">المصادر وطريقة التحقق</a></p></div>`;
   return { title: 'الرئيسية', html: h };
 }
-const tile = (href, ic, t, p) => `<a class="tile" href="${href}"><span class="ic" aria-hidden="true">${ic}</span><h3>${t}</h3><p>${p}</p></a>`;
+const tile = (href, ic, t, p) => `<a href="${href}"><span class="ic" aria-hidden="true">${ic}</span><b>${t}</b><span>${p}</span></a>`;
 
 function pArt(id) {
   const a = A(id); if (!a) return notFound();
